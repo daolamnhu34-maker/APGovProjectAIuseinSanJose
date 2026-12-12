@@ -2,7 +2,7 @@ import {useState} from 'react';
 import {
   Calendar,
   ChevronRight,
-  AlertTriangle,
+  CheckCircle2,
   Server,
   Users,
   ExternalLink,
@@ -17,7 +17,7 @@ interface CrossroadsSectionProps {
 }
 
 const TABS = [
-  {id: 'brief', label: 'The Conflict & Dec 8 Vote'},
+  {id: 'brief', label: 'The Conflict & Dec 8 Outcome'},
   {id: 'map', label: 'Interactive San Jose Project Map'},
   {id: 'timeline', label: 'Interactive Council Timeline'},
   {id: 'comparison', label: 'Grid vs. Community'},
@@ -26,7 +26,7 @@ const TABS = [
 const TIMELINE_STATUS_COLOR: Record<TimelineEvent['statusTag'], string> = {
   Context: 'text-[#FACC15]',
   Enacted: 'text-[#38BDF8]',
-  Upcoming: 'text-[#FF6B1A]',
+  'Approved 10–1': 'text-[#FF6B1A]',
 };
 
 export default function CrossroadsSection({activeTab, onTabChange}: CrossroadsSectionProps) {
@@ -80,7 +80,7 @@ export default function CrossroadsSection({activeTab, onTabChange}: CrossroadsSe
           </div>
         </div>
 
-        {/* Sub-view 1: News Brief & Dec 8 Vote */}
+        {/* Sub-view 1: News Brief & Dec 8 Outcome */}
         {activeTab === 'brief' && (
           <div
             key="brief"
@@ -96,10 +96,10 @@ export default function CrossroadsSection({activeTab, onTabChange}: CrossroadsSe
               </p>
               <p>
                 As roughly a dozen large data center proposals entered San Jose&rsquo;s planning
-                pipeline, neighborhood residents and climate coalitions raised urgent alarms.
-                Tensions escalated after reporting revealed that a major proposed Google data center
-                on Disk Drive in Alviso could advance under older land-use rules before updated
-                environmental safeguards were finalized{' '}
+                pipeline, neighborhood residents and climate coalitions raised urgent alarms—leading
+                to a unanimous <strong className="font-semibold text-white">November 17, 2026</strong>{' '}
+                three-week temporary moratorium after reporting showed a major proposed Google
+                facility on Disk Drive in Alviso could clear review under older rules{' '}
                 <a
                   href="https://sanjosespotlight.com/san-jose-enacts-temporary-data-center-moratorium/"
                   target="_blank"
@@ -111,17 +111,19 @@ export default function CrossroadsSection({activeTab, onTabChange}: CrossroadsSe
                 .
               </p>
               <p>
-                On <strong className="font-semibold text-white">November 17, 2026</strong>, Mayor
-                Matt Mahan and Councilmembers Pamela Campos, David Cohen, Peter Ortiz, and Domingo
-                Candelas led a unanimous City Council vote enacting an approved temporary moratorium
-                on land-use approvals for data centers and other large energy-consuming facilities{' '}
+                On <strong className="font-semibold text-white">December 8, 2026</strong>, after
+                roughly 220 public comments, the San Jose City Council voted{' '}
+                <strong className="font-semibold text-[#FACC15]">10–1</strong> to adopt strict
+                Uniform Development Standards effective immediately—lifting the temporary pause for
+                more than 10 queued projects while District 2 Councilmember Pamela Campos cast the
+                sole dissenting vote in favor of a 45-day extended moratorium{' '}
                 <a
-                  href="https://www.kron4.com/news/technology-ai/san-jose-officials-taking-emergency-action-to-stop-data-center-development/"
+                  href="https://www.kqed.org/news/12113263/san-jose-approves-data-center-standards-bucking-moratorium-trend"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-mono text-xs text-[#38BDF8] hover:underline"
                 >
-                  [KRON4]
+                  [KQED]
                 </a>
                 .
               </p>
@@ -154,12 +156,12 @@ export default function CrossroadsSection({activeTab, onTabChange}: CrossroadsSe
             </article>
 
             <aside
-              aria-label="Upcoming December 8 City Council Vote"
-              className="decision-watch-glow lg:col-span-4 rounded-lg border border-[#FF6B1A]/60 bg-[#131823] p-6 sm:p-7"
+              aria-label="December 8 City Council Vote Result"
+              className="decision-watch-glow lg:col-span-4 rounded-lg border border-[#38BDF8]/60 bg-[#131823] p-6 sm:p-7"
             >
               <div className="flex items-center justify-between border-b border-slate-800 pb-4">
-                <span className="text-xs font-semibold tracking-wider text-[#FACC15]">
-                  UPCOMING COUNCIL VOTE
+                <span className="text-xs font-semibold tracking-wider text-[#38BDF8]">
+                  COUNCIL DECISION RECORD
                 </span>
                 <Calendar className="h-4 w-4 text-[#FF6B1A]" aria-hidden="true" />
               </div>
@@ -167,38 +169,49 @@ export default function CrossroadsSection({activeTab, onTabChange}: CrossroadsSe
               <h2 className="mt-5 font-display text-2xl font-bold text-white">
                 December 8, 2026 Vote
               </h2>
-              <p className="mt-2 font-mono text-xs font-medium text-[#FF6B1A]">
-                UPCOMING EVENT · Outcome Pending Council Decision
+              <p className="mt-2 font-mono text-xs font-medium text-[#FACC15]">
+                PASSED 10–1 · Uniform Standards Effective Immediately
               </p>
 
               <p className="mt-4 text-sm leading-relaxed text-slate-300">
-                San Jose&rsquo;s approved temporary pause bridges the gap until the City
-                Council&rsquo;s scheduled vote on <strong className="text-white">December 8, 2026</strong>.
-                Council members are set to vote on proposed Data Center Uniform Standards alongside
-                a proposed <strong className="text-white">urgency ordinance</strong>.
+                The Council adopted mandatory clean-energy, recycled-water, noise, labor, and fee
+                rules immediately, ending the November 17 freeze for ~12 queued projects.
+                Councilmember Pamela Campos cast the lone <strong className="text-white">No</strong>{' '}
+                vote.
               </p>
 
               <div className="mt-5 border-t border-slate-800 pt-4 space-y-3 text-xs leading-relaxed text-slate-400">
                 <div className="flex items-start gap-2.5">
-                  <AlertTriangle
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#FACC15]"
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#38BDF8]"
                     aria-hidden="true"
                   />
                   <span>
-                    <strong className="text-slate-200">Why &ldquo;urgency&rdquo; matters:</strong>{' '}
-                    Standard ordinances take 30 days to take effect. A proposed urgency ordinance
-                    would apply immediately upon passage, covering pending pipeline projects.
+                    <strong className="text-slate-200">What happened to the pause:</strong> A
+                    last-minute motion for a 45-day extended moratorium failed to gain majority
+                    support, reopening project-by-project permitting under the new rules.
                   </span>
                 </div>
-                <a
-                  href="https://www.sanjoseca.gov/Home/Components/News/News/7584/4699"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-medium text-[#38BDF8] hover:underline"
-                >
-                  <span>Source: City of San Jose Standards Notice</span>
-                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                </a>
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href="https://www.kqed.org/news/12113263/san-jose-approves-data-center-standards-bucking-moratorium-trend"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-medium text-[#38BDF8] hover:underline"
+                  >
+                    <span>Source: KQED</span>
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="https://sanjosespotlight.com/san-jose-adopts-development-standards-for-data-centers/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-medium text-[#38BDF8] hover:underline"
+                  >
+                    <span>San José Spotlight</span>
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
             </aside>
           </div>
@@ -213,15 +226,15 @@ export default function CrossroadsSection({activeTab, onTabChange}: CrossroadsSe
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <h2 className="font-display text-xl font-bold text-white sm:text-2xl">
-                  Interactive Timeline: How San Jose Reached the Pause
+                  Interactive Timeline: From Pipeline Surge to the Dec 8 Vote
                 </h2>
                 <p className="mt-1 text-sm text-slate-400">
-                  Select any milestone below to inspect verified developments, enacted holds, and
-                  upcoming decisions.
+                  Select any milestone below to inspect verified developments, the Nov 17 emergency
+                  pause, and the December 8 Council decision.
                 </p>
               </div>
               <p className="font-mono text-xs text-slate-500 tabular-nums">
-                4 Key Stages · 2025 – Dec 2026
+                4 Key Stages · 2025 – Dec 8, 2026
               </p>
             </div>
 
@@ -383,9 +396,9 @@ export default function CrossroadsSection({activeTab, onTabChange}: CrossroadsSe
                     </h3>
                   </div>
                   <ul className="space-y-2.5 text-sm leading-relaxed text-slate-300">
-                    <li>Roughly 12 proposed facilities queued in San Jose planning review.</li>
+                    <li>Roughly 12 queued facilities now advancing under the Dec 8 uniform standards.</li>
                     <li>Facilities drawing 20 MW+ operate 24/7 with high cooling and backup demands.</li>
-                    <li>Developers seek rapid permitting near existing fiber networks and substations.</li>
+                    <li>Developers and union trades pushed to avoid an extended 45-day pause.</li>
                   </ul>
                 </div>
 
@@ -398,8 +411,8 @@ export default function CrossroadsSection({activeTab, onTabChange}: CrossroadsSe
                   </div>
                   <ul className="space-y-2.5 text-sm leading-relaxed text-slate-300">
                     <li>Residents fear higher utility bills from grid upgrades and surging demand.</li>
-                    <li>Neighborhoods in Alviso and North San Jose report noise and diesel concerns.</li>
-                    <li>Advocates demand cumulative environmental review before permanent approvals.</li>
+                    <li>Neighborhoods in Alviso worry 55 dB limits still miss low-frequency noise.</li>
+                    <li>Advocates continue demanding cumulative environmental and health reviews.</li>
                   </ul>
                 </div>
               </div>
@@ -408,7 +421,7 @@ export default function CrossroadsSection({activeTab, onTabChange}: CrossroadsSe
                 <span>
                   Cited reporting:{' '}
                   <a
-                    href="https://thesantaclara.org/san-jose-residents-say-no-to-datacenters/"
+                    href="https://thesantaclara.org/city-of-san-jose-passes-new-datacenter-regulations/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-[#38BDF8] hover:underline"
@@ -417,12 +430,12 @@ export default function CrossroadsSection({activeTab, onTabChange}: CrossroadsSe
                   </a>{' '}
                   ·{' '}
                   <a
-                    href="https://sanjosespotlight.com/san-jose-enacts-temporary-data-center-moratorium/"
+                    href="https://www.kqed.org/news/12113263/san-jose-approves-data-center-standards-bucking-moratorium-trend"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-[#38BDF8] hover:underline"
                   >
-                    San José Spotlight
+                    KQED
                   </a>
                 </span>
                 <button

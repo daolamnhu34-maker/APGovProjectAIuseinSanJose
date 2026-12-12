@@ -23,7 +23,7 @@ const CHAPTER_CARDS: ChapterCard[] = [
     subTab: 'brief',
     chapter: '01. Crossroads',
     title: 'A City at a Crossroads',
-    description: 'The Nov 17 temporary moratorium, the Alviso dispute, and the Dec 8 urgency vote.',
+    description: 'The Nov 17 freeze, Alviso dispute, and the 10–1 Dec 8 vote lifting the pause.',
     image: './src/assets/real/ca_substation.jpg',
     imageAlt: 'Real-life California electrical substation and overhead power transmission lines',
     credit: 'Photo: Johan Jönsson (CC BY-SA 4.0)',
@@ -53,7 +53,7 @@ const CHAPTER_CARDS: ChapterCard[] = [
     subTab: 'perspectives',
     chapter: '03. Community',
     title: 'The Community Speaks',
-    description: 'Residents, environmental groups, officials, business, AP Gov stance, and informal poll.',
+    description: 'Residents, environmental groups, officials, union labor, AP Gov stance, and poll.',
     image: './src/assets/real/ca_powerlines.jpg',
     imageAlt: 'Real-life high-voltage transmission line tower carrying electrical supply in California',
     credit: 'Photo: Wikimedia Commons (CC BY-SA 3.0)',
@@ -63,7 +63,7 @@ const CHAPTER_CARDS: ChapterCard[] = [
     subTab: 'standards',
     chapter: '04. Policy',
     title: 'Who Has the Power to Change This?',
-    description: 'Approved Nov 17 moratorium vs. proposed carbon-neutral, water, and fee standards.',
+    description: 'Dec 8 adopted 10–1 standards vs. the rejected 45-day moratorium extension.',
     image: './src/assets/real/sj_city_hall.jpg',
     imageAlt: 'Real-life photograph of San Jose City Hall glass rotunda',
     credit: 'Photo: HarshLight (CC BY 2.0)',
@@ -214,32 +214,32 @@ export default function HeroSection({onNavigate}: HeroSectionProps) {
           {/* Verified Key Facts Strip */}
           <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-slate-800 bg-slate-800 sm:grid-cols-3">
             <div className="animate-stagger-1 bg-[#0D111A]/95 p-5 sm:p-6">
-              <p className="text-xs font-medium text-slate-400">Projects Paused Under Moratorium</p>
+              <p className="text-xs font-medium text-slate-400">Pipeline Reopened Under New Rules</p>
               <p className="mt-2 font-mono text-2xl font-semibold text-[#FACC15] tabular-nums sm:text-3xl">
                 ~12 Proposals
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-                Active data center &amp; large energy-use applications halted during review
+                Active projects eligible to proceed subject to San Jose&rsquo;s adopted uniform standards
               </p>
             </div>
 
             <div className="animate-stagger-2 bg-[#0D111A]/95 p-5 sm:p-6">
-              <p className="text-xs font-medium text-slate-400">Temporary Freeze Enacted</p>
+              <p className="text-xs font-medium text-slate-400">Temporary Freeze Window</p>
               <p className="mt-2 font-mono text-2xl font-semibold text-[#38BDF8] tabular-nums sm:text-3xl">
-                Nov 17, 2026
+                Nov 17 – Dec 8
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-                Unanimous San Jose City Council vote stopping new land-use approvals
+                3-week emergency pause lifted after Dec 8 adoption (45-day extension rejected)
               </p>
             </div>
 
             <div className="animate-stagger-3 bg-[#0D111A]/95 p-5 sm:p-6">
-              <p className="text-xs font-medium text-slate-400">Council Standards Vote</p>
+              <p className="text-xs font-medium text-slate-400">Dec 8 Final Council Vote</p>
               <p className="mt-2 font-mono text-2xl font-semibold text-[#FF6B1A] tabular-nums sm:text-3xl">
-                Dec 8, 2026
+                Passed 10–1
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-                Upcoming vote on Data Center Uniform Standards &amp; urgency ordinance
+                Uniform standards adopted immediately; Pamela Campos cast the sole dissenting vote
               </p>
             </div>
           </div>

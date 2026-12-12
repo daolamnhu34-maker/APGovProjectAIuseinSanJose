@@ -316,7 +316,7 @@ export default function HiddenCostsSection({activeTab, onTabChange}: HiddenCosts
                       City Standards
                     </text>
                     <text x="366" y="50" textAnchor="middle" fill="#94A3B8" fontSize="9">
-                      Dec 8 Vote
+                      In Effect (Dec 8)
                     </text>
                   </svg>
                 </div>
@@ -391,8 +391,8 @@ export default function HiddenCostsSection({activeTab, onTabChange}: HiddenCosts
                 <div className="p-4">
                   <p className="font-display text-sm font-bold text-white">Evaporative Cooling Arrays</p>
                   <p className="mt-1 text-xs text-slate-400">
-                    Cooling requirements drive San Jose&rsquo;s proposed ban on using potable drinking
-                    water (Rsparks3 / Wikimedia Commons, CC0).
+                    Cooling requirements drove San Jose&rsquo;s adopted Dec 8 ban on using potable
+                    drinking water (Rsparks3 / Wikimedia Commons, CC0).
                   </p>
                 </div>
               </div>

@@ -49,7 +49,7 @@ const REPRESENTATIVE_LINKS = [
     label: 'Find Your San Jose City Council District & Councilmember',
     badge: 'Local · City of San Jose',
     description:
-      'Locate your San Jose City Councilmember ahead of the December 8 Data Center Uniform Standards vote.',
+      'Locate your San Jose City Councilmember to follow permit hearings for ~12 queued projects after the December 8 vote.',
     url: 'https://www.sanjoseca.gov/your-government/appointees/city-clerk/council-district-locator',
   },
 ];
@@ -61,9 +61,9 @@ function buildLetterTemplate(stance: LetterStance, senderName: string, district:
   if (stance === 'against') {
     return `Dear Representative / Councilmember,
 
-I am writing as a resident of ${locationLine} to urge stronger protections and a thorough pause on new hyperscale AI data center approvals in San Jose.
+I am writing as a resident of ${locationLine} following the San Jose City Council's December 8 vote lifting the temporary data center moratorium.
 
-While technology continues to advance, local neighborhoods should not shoulder higher household utility bills, continuous mechanical noise, diesel backup emissions, or strain on drought-sensitive water resources. Before lifting land-use holds, I urge you to support cumulative environmental impact reviews, strict clean backup power rules, and full transparency for affected residents.
+Although Council adopted uniform development standards, allowing over 10 queued AI data center projects to advance without a cumulative environmental and grid impact study puts neighborhoods at risk. I urge you to support strict enforcement, lower low-frequency noise limits, full cumulative health and grid reviews before individual permits are approved, and protection against rising household utility bills.
 
 Sincerely,
 ${nameLine}
@@ -73,9 +73,9 @@ ${locationLine}`;
   if (stance === 'for') {
     return `Dear Representative / Councilmember,
 
-I am writing as a resident of ${locationLine} regarding San Jose's upcoming decisions on AI data center development and uniform standards.
+I am writing as a resident of ${locationLine} regarding San Jose's December 8 adoption of Uniform Development Standards for data centers.
 
-San Jose has long benefited from leading technological innovation, skilled union construction jobs, and commercial tax revenue. I encourage you to establish clear, predictable regulatory standards—including 100% carbon-neutral electricity and recycled water cooling—so responsible projects can move forward cleanly in Silicon Valley without driving infrastructure out of the city.
+San Jose has long benefited from leading technological innovation, skilled union construction jobs, and commercial tax revenue. I support moving forward with projects under the newly adopted rules—requiring 100% renewable electricity, 100% recycled or low-water cooling, and prevailing-wage labor—while ensuring regional grid upgrades keep household rates fair.
 
 Sincerely,
 ${nameLine}
@@ -84,9 +84,9 @@ ${locationLine}`;
 
   return `Dear Representative / Councilmember,
 
-I am writing as a resident of ${locationLine} ahead of the San Jose City Council's December 8 vote on Data Center Uniform Standards.
+I am writing as a resident of ${locationLine} following the San Jose City Council's December 8 vote on Data Center Uniform Development Standards.
 
-San Jose must strike a careful balance between technological innovation and neighborhood protection. I urge you to adopt binding rules requiring 100% carbon-neutral electricity, zero potable water for cooling, strict noise and diesel generator limits, and meaningful community impact fees to offset grid and housing burdens on local residents.
+Now that the temporary pause has ended and roughly a dozen queued projects can advance, strict enforcement is critical. I urge you to closely monitor developer compliance with the 100% renewable electricity, potable-water ban, 55 dB noise, diesel backup, 1,500-foot notice, and $50,101/MW Energy Reliability Fee requirements so neighborhood health and utility bills are protected.
 
 Sincerely,
 ${nameLine}
@@ -123,7 +123,7 @@ export default function CivicEngagementSection({
             <p className="text-xs font-medium tracking-wider text-[#FF6B1A]">
               05. Civic Engagement{' '}
               <span aria-hidden="true" className="mx-2 text-slate-600">/</span>{' '}
-              <span className="text-[#38BDF8]">Participate in Local Democracy</span>
+              <span className="text-[#38BDF8]">Post–Dec 8 Oversight &amp; Advocacy</span>
             </p>
             <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
               THE FUTURE OF SAN JOSE IS A PUBLIC DECISION.
@@ -172,7 +172,8 @@ export default function CivicEngagementSection({
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-slate-300">
                     Send a letter directly to your California U.S. Senators, State Senator, or San
-                    Jose City Councilmember about grid capacity, water rules, and impact fees.
+                    Jose City Councilmember about grid enforcement, utility bills, and project
+                    approvals.
                   </p>
                 </div>
 
@@ -245,8 +246,8 @@ export default function CivicEngagementSection({
                     ATTEND PUBLIC HEARINGS / TOWN HALLS
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                    Attend San Jose City Council hearings at City Hall (200 E. Santa Clara St.) or
-                    submit written e-comments ahead of the December 8, 2026 vote.
+                    Now that ~12 queued projects are advancing project-by-project, residents within
+                    1,500 feet can monitor planning hearings and speak at City Hall (200 E. Santa Clara St.).
                   </p>
                 </div>
 
@@ -261,12 +262,12 @@ export default function CivicEngagementSection({
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </a>
                   <a
-                    href="https://www.sanjoseca.gov/Home/Components/News/News/7584/4699"
+                    href="https://www.sanjoseca.gov/your-government/departments-offices/planning-building-code-enforcement/planning-division/data-center-and-other-large-energy-use-projects"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-between rounded-md border border-slate-800 bg-[#080A0F] px-4 py-2.5 text-xs font-medium text-slate-300 transition-colors hover:border-slate-700 hover:text-white"
                   >
-                    <span>Official Data Center Standards Update</span>
+                    <span>Adopted Standards (City Planning)</span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </a>
                 </div>
@@ -324,9 +325,9 @@ export default function CivicEngagementSection({
                 )}
                 <div className="p-5">
                   <p className="text-xs leading-relaxed text-slate-300">
-                    Public comments at San Jose City Hall allow residents to address land-use
-                    approvals, grid capacity, and community benefit rules directly (HarshLight / CC
-                    BY 2.0).
+                    Public comments at San Jose City Hall allow residents to oversee permit
+                    reviews, grid upgrades, and enforcement of the December 8 standards directly
+                    (HarshLight / CC BY 2.0).
                   </p>
                   <button
                     type="button"
@@ -346,12 +347,12 @@ export default function CivicEngagementSection({
                   AGAINST OR FOR? TAKE ACTION NOW!
                 </p>
                 <h2 className="mt-2 font-display text-2xl font-bold text-white">
-                  Don&rsquo;t Let Infrastructure Decisions Happen Without San Jose Residents
+                  Don&rsquo;t Let Project Approvals Happen Without San Jose Residents
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                  Check which Council District you live in, review the December 8 agenda packet, and
-                  send a direct letter stating whether you support stricter limits, balanced
-                  standards, or expanded clean grid planning.
+                  Check which Council District you live in, track individual project permits under
+                  the new 1,500-foot notice rule, and send a direct letter holding officials
+                  accountable for clean energy, noise, water, and utility-rate safeguards.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3 shrink-0">
@@ -403,7 +404,7 @@ export default function CivicEngagementSection({
                       : 'border border-slate-700 bg-[#0D111A] text-slate-300 hover:border-slate-600'
                   }`}
                 >
-                  Against / Extend Moratorium
+                  Against / Demand Stricter Pause
                 </button>
                 <button
                   type="button"
@@ -414,7 +415,7 @@ export default function CivicEngagementSection({
                       : 'border border-slate-700 bg-[#0D111A] text-slate-300 hover:border-slate-600'
                   }`}
                 >
-                  Balanced / Strict Standards
+                  Strict Enforcement Oversight
                 </button>
                 <button
                   type="button"

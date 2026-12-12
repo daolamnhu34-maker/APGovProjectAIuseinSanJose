@@ -308,12 +308,12 @@ export default function CommunitySection({activeTab, onTabChange}: CommunitySect
                     Silicon Valley research, cloud capacity, and major regional employers.
                   </li>
                   <li>
-                    <strong className="text-white">Union Construction Jobs:</strong> Multi-year
-                    electrical, mechanical, and structural engineering work at prevailing wages.
+                    <strong className="text-white">Union Construction Jobs:</strong> Strong union
+                    turnout backed the Dec 8 rules for requiring prevailing wages and local hire.
                   </li>
                   <li>
-                    <strong className="text-white">Guardrails &amp; Impact Fees:</strong> Mayor and
-                    Council seek binding clean-power, water, and per-megawatt community fee rules.
+                    <strong className="text-white">Adopted Standards &amp; Fees:</strong> Council
+                    majority (10–1) enacted renewable power, water, and $50,101/MW fee rules.
                   </li>
                 </ul>
               </div>
@@ -435,8 +435,8 @@ export default function CommunitySection({activeTab, onTabChange}: CommunitySect
                 Our Civic Stance: Why Local Democracy Must Lead AI Growth
               </h2>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400">
-                Clearly labeled personal civic analysis connecting San Jose&rsquo;s data center
-                moratorium to core AP U.S. Government and Politics concepts.
+                Clearly labeled personal civic analysis connecting San Jose&rsquo;s November 17
+                pause and December 8 10–1 standards vote to core AP U.S. Government concepts.
               </p>
 
               <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">

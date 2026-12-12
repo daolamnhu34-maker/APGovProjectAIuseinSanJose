@@ -6,7 +6,7 @@ const STATUS_STYLE: Record<
   DocumentedProject['statusType'],
   {text: string; dot: string; border: string}
 > = {
-  'Paused / Under Review': {
+  'Pipeline · New Rules': {
     text: 'text-[#FF6B1A]',
     dot: 'bg-[#FF6B1A]',
     border: 'border-[#FF6B1A]',
@@ -15,11 +15,6 @@ const STATUS_STYLE: Record<
     text: 'text-[#FACC15]',
     dot: 'bg-[#FACC15]',
     border: 'border-[#FACC15]',
-  },
-  'Planning Review': {
-    text: 'text-[#FF6B1A]',
-    dot: 'bg-[#FF6B1A]',
-    border: 'border-[#FF6B1A]',
   },
   'Grid Hub': {
     text: 'text-[#38BDF8]',
@@ -51,7 +46,7 @@ export default function SanJoseMap() {
         <div className="flex flex-wrap items-center gap-4 text-[11px] font-mono text-slate-400">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-[#FF6B1A]" aria-hidden="true" />
-            Paused / Planning
+            Pipeline · New Dec 8 Rules
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-[#FACC15]" aria-hidden="true" />
