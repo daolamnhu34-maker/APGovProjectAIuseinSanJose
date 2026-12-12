@@ -1,0 +1,6 @@
+{
+  "name": "Powering AI, At What Cost?",
+  "description": "An interactive investigative journalism project examining San Jose's AI data center boom, power grid strain, community concerns, and City Council response.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
