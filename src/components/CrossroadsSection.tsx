@@ -86,8 +86,8 @@ export default function CrossroadsSection({activeTab, onTabChange}: CrossroadsSe
             key="brief"
             className="animate-page-enter mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start"
           >
-            <article className="lg:col-span-8 space-y-6 text-base leading-relaxed text-slate-300">
-              <p className="first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:font-display first-letter:text-5xl first-letter:font-bold first-letter:text-[#FACC15]">
+            <article className="lg:col-span-8 space-y-5 text-base leading-relaxed text-slate-300">
+              <p>
                 For decades, San Jose courted technology campuses as engines of regional prosperity.
                 Today, a new generation of industrial facilities is testing the limits of Silicon
                 Valley&rsquo;s physical infrastructure. Unlike office parks, hyperscale AI data
@@ -128,7 +128,49 @@ export default function CrossroadsSection({activeTab, onTabChange}: CrossroadsSe
                 .
               </p>
 
-              <div className="pt-2 flex flex-wrap gap-3">
+              {/* Thoughtful Perspectives Comparison */}
+              <div className="grid grid-cols-1 gap-4 rounded-lg border border-slate-800 bg-[#0D111A] p-5 sm:grid-cols-2">
+                <div>
+                  <p className="font-mono text-[11px] font-semibold text-[#38BDF8]">
+                    PERSPECTIVE · MAYOR &amp; COUNCIL MAJORITY (10)
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+                    Supporters and labor unions argued that adopting binding clean-energy, recycled
+                    water, and prevailing-wage standards protects neighborhoods without driving jobs
+                    and tax revenue to neighboring cities{' '}
+                    <a
+                      href="https://thesantaclara.org/city-of-san-jose-passes-new-datacenter-regulations/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#38BDF8] hover:underline"
+                    >
+                      [The Santa Clara]
+                    </a>
+                    .
+                  </p>
+                </div>
+                <div className="border-t border-slate-800 pt-4 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-4">
+                  <p className="font-mono text-[11px] font-semibold text-[#FF6B1A]">
+                    PERSPECTIVE · DISSENTING VOTE (1) &amp; NEIGHBORS
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+                    Councilmember Pamela Campos and coalitions like <em>People Over Data Centers</em>{' '}
+                    argued a 45-day extension was needed to study cumulative grid strain, utility
+                    bills, and low-frequency noise before reopening the pipeline{' '}
+                    <a
+                      href="https://sanjosespotlight.com/san-jose-adopts-development-standards-for-data-centers/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#38BDF8] hover:underline"
+                    >
+                      [San José Spotlight]
+                    </a>
+                    .
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-1 flex flex-wrap gap-3">
                 <button
                   type="button"
                   onClick={() => onTabChange('map')}

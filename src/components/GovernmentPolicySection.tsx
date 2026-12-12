@@ -237,6 +237,64 @@ export default function GovernmentPolicySection({
                 );
               })}
             </div>
+
+            {/* Thoughtful Perspectives on the Policy Outcome */}
+            <div className="rounded-lg border border-slate-800 bg-[#080A0F] p-6">
+              <p className="font-mono text-xs font-semibold text-[#FACC15]">
+                DIFFERENT VIEWPOINTS ON THE DEC 8 POLICY PACKAGE
+              </p>
+              <div className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-3">
+                <div>
+                  <h3 className="text-sm font-bold text-white">City Leaders &amp; Developers</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+                    Supporters view the 10–1 ordinance as a realistic middle ground: requiring clean
+                    power, recycled water, and fees without pushing regional computing growth out of
+                    San Jose{' '}
+                    <a
+                      href="https://www.kqed.org/news/12113263/san-jose-approves-data-center-standards-bucking-moratorium-trend"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#38BDF8] hover:underline"
+                    >
+                      [KQED]
+                    </a>
+                    .
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-white">Union Trades &amp; Workers</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+                    Local labor unions backed adopting the standards immediately because prevailing
+                    wage, local hiring, and apprenticeship rules tie ~12 builds to union jobs{' '}
+                    <a
+                      href="https://thesantaclara.org/city-of-san-jose-passes-new-datacenter-regulations/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#38BDF8] hover:underline"
+                    >
+                      [The Santa Clara]
+                    </a>
+                    .
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-white">Residents &amp; Climate Advocates</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+                    Critics argue that individual project reviews ignore cumulative grid strain and
+                    that a 55 dB limit does not stop low-frequency infrasound near neighborhoods{' '}
+                    <a
+                      href="https://sanjosespotlight.com/san-jose-adopts-development-standards-for-data-centers/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#38BDF8] hover:underline"
+                    >
+                      [San José Spotlight]
+                    </a>
+                    .
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         )}
 

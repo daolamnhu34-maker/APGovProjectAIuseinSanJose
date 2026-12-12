@@ -17,18 +17,17 @@ export default function SourcesFooter({
           <>
             <div className="max-w-3xl">
               <p className="text-xs font-medium tracking-wider text-[#FF6B1A]">
-                06. Verification &amp; Citations{' '}
+                06. Sources &amp; Citations{' '}
                 <span aria-hidden="true" className="mx-2 text-slate-600">/</span>{' '}
-                <span className="text-slate-400">Evidence &amp; Public Record</span>
+                <span className="text-slate-400">Public Record &amp; News</span>
               </p>
               <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
                 SOURCES &amp; FURTHER READING
               </h1>
               <p className="mt-3 text-sm leading-relaxed text-slate-400">
-                All factual claims in this investigation are drawn from verified news reporting,
-                official City of San Jose government records, and community coverage. Real-life
-                documentary photographs are sourced from Wikimedia Commons under open Creative
-                Commons / CC0 licenses.
+                All factual claims in this AP Government project come from news reporting, official
+                City of San Jose records, and campus/community coverage. Documentary photos are from
+                Wikimedia Commons under open Creative Commons or CC0 licenses.
               </p>
             </div>
 
@@ -70,7 +69,7 @@ export default function SourcesFooter({
           </>
         )}
 
-        {/* Publication Colophon / Global Footer */}
+        {/* Footer info */}
         <div
           className={`flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between ${
             showFullSources ? 'border-t border-slate-800/80 pt-8' : ''
@@ -83,8 +82,8 @@ export default function SourcesFooter({
                 POWERING AI, AT WHAT COST?
               </p>
               <p className="mt-1 text-xs text-slate-400">
-                AP Government Civic Engagement Investigation · San Jose Data Center Moratorium &amp;
-                Power Grid Strain · Verified December 2026
+                AP Government Civic Engagement Project · San Jose Data Centers &amp; City Council
+                Standards · Updated Dec 2026
               </p>
             </div>
           </div>

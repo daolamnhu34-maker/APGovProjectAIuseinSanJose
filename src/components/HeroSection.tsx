@@ -103,54 +103,27 @@ export default function HeroSection({onNavigate}: HeroSectionProps) {
           <div className="bg-grid-pattern absolute inset-0 opacity-40" />
         </div>
 
-        {/* Animated electrical grid SVG (Orange, Yellow & Blue transmission lines) */}
+        {/* Subtle static electrical grid accent SVG */}
         <svg
           aria-hidden="true"
           viewBox="0 0 1440 760"
           preserveAspectRatio="xMidYMid slice"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-75"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-55"
         >
-          <defs>
-            <linearGradient id="gridLineOrange" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#FF6B1A" stopOpacity="0.15" />
-              <stop offset="50%" stopColor="#FACC15" stopOpacity="0.85" />
-              <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.35" />
-            </linearGradient>
-          </defs>
-
           <path
             d="M 80 560 C 280 480, 420 510, 620 420 C 820 330, 1020 360, 1360 220"
             fill="none"
-            stroke="rgba(255, 107, 26, 0.2)"
+            stroke="rgba(255, 107, 26, 0.35)"
             strokeWidth="1.5"
-          />
-          <path
-            d="M 80 560 C 280 480, 420 510, 620 420 C 820 330, 1020 360, 1360 220"
-            fill="none"
-            stroke="url(#gridLineOrange)"
-            strokeWidth="2"
             className="animate-grid-flow"
-          />
-
-          <path
-            d="M 140 640 C 380 580, 560 540, 790 480 C 980 430, 1180 440, 1380 340"
-            fill="none"
-            stroke="rgba(56, 189, 248, 0.2)"
-            strokeWidth="1.2"
           />
           <path
             d="M 140 640 C 380 580, 560 540, 790 480 C 980 430, 1180 440, 1380 340"
             fill="none"
-            stroke="#38BDF8"
-            strokeOpacity="0.55"
+            stroke="rgba(56, 189, 248, 0.35)"
             strokeWidth="1.5"
             className="animate-grid-flow"
           />
-
-          <circle cx="620" cy="420" r="4" fill="#FACC15" fillOpacity="0.85" />
-          <circle cx="620" cy="420" r="10" fill="none" stroke="#FACC15" strokeOpacity="0.35" />
-          <circle cx="1020" cy="350" r="4" fill="#38BDF8" fillOpacity="0.9" />
-          <circle cx="1020" cy="350" r="10" fill="none" stroke="#38BDF8" strokeOpacity="0.35" />
         </svg>
 
         <div className="relative z-10 mx-auto max-w-[1200px] px-4 pt-14 pb-12 sm:px-6 sm:pt-20 sm:pb-16 lg:px-8 lg:pt-24">
@@ -158,7 +131,7 @@ export default function HeroSection({onNavigate}: HeroSectionProps) {
             <p className="text-xs font-medium tracking-wider text-[#FACC15] sm:text-sm">
               Powering AI, At What Cost?{' '}
               <span aria-hidden="true" className="mx-2 text-slate-500">·</span>{' '}
-              <span className="text-[#38BDF8]">AP Government Civic Investigation · San Jose, CA</span>
+              <span className="text-[#38BDF8]">AP Government Civic Engagement Project · San Jose, CA</span>
             </p>
 
             <p className="mt-3 text-base font-medium italic text-slate-300 sm:text-lg">
@@ -180,7 +153,7 @@ export default function HeroSection({onNavigate}: HeroSectionProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('crossroads', 'brief')}
-                className="card-hover-sheen inline-flex items-center gap-3 rounded-md bg-[#FF6B1A] px-7 py-4 text-sm font-bold tracking-wide text-[#080A0F] whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-[#FACC15] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15]"
+                className="inline-flex items-center gap-3 rounded-md bg-[#FF6B1A] px-7 py-4 text-sm font-bold tracking-wide text-[#080A0F] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#FACC15] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15]"
               >
                 <Zap className="h-4 w-4" aria-hidden="true" />
                 EXPLORE THE ISSUE
@@ -246,9 +219,9 @@ export default function HeroSection({onNavigate}: HeroSectionProps) {
         </div>
       </div>
 
-      {/* Investigation Dashboards Directory */}
-      <div className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
-        <div className="mb-12 flex flex-col gap-4 rounded-lg border border-slate-800 bg-[#0D111A] p-6 sm:flex-row sm:items-center sm:justify-between">
+      {/* Project Sections Guide */}
+      <div className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mb-10 flex flex-col gap-4 rounded-lg border border-slate-800 bg-[#0D111A] p-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-wider text-[#FACC15]">
               WHY THIS MATTERS TO EVERYDAY SAN JOSE RESIDENTS
@@ -262,7 +235,7 @@ export default function HeroSection({onNavigate}: HeroSectionProps) {
           <button
             type="button"
             onClick={() => onNavigate('community', 'student-take')}
-            className="card-hover-sheen inline-flex items-center gap-2 rounded-md border border-[#FF6B1A]/70 bg-[#131823] px-4 py-2.5 text-xs font-semibold text-[#FACC15] whitespace-nowrap shrink-0 hover:bg-[#FF6B1A] hover:text-[#080A0F] transition-colors"
+            className="inline-flex items-center gap-2 rounded-md border border-[#FF6B1A]/70 bg-[#131823] px-4 py-2.5 text-xs font-semibold text-[#FACC15] whitespace-nowrap shrink-0 hover:bg-[#FF6B1A] hover:text-[#080A0F] transition-colors"
           >
             <span>Read AP Gov Student Take</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -272,14 +245,14 @@ export default function HeroSection({onNavigate}: HeroSectionProps) {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-semibold tracking-wider text-[#FF6B1A]">
-              INVESTIGATION CHAPTERS
+              PROJECT SECTIONS
             </p>
             <h2 className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
-              Open Any Section to Explore in Detail
+              Explore Each Part of the Issue
             </h2>
           </div>
           <p className="text-sm text-slate-400">
-            Select a chapter below or use the top bar dropdowns to load each view.
+            Select a topic below or use the top menu to jump to a section.
           </p>
         </div>
 
@@ -289,14 +262,14 @@ export default function HeroSection({onNavigate}: HeroSectionProps) {
               key={`${card.id}-${card.subTab}`}
               type="button"
               onClick={() => onNavigate(card.id, card.subTab)}
-              className={`card-hover-sheen animate-stagger-${Math.min(4, index + 1)} group flex flex-col overflow-hidden rounded-lg border border-slate-800 bg-[#0D111A] text-left hover:border-[#FF6B1A] hover:bg-[#131823] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15]`}
+              className={`animate-stagger-${Math.min(4, index + 1)} group flex flex-col overflow-hidden rounded-lg border border-slate-800 bg-[#0D111A] text-left transition-colors hover:border-[#FF6B1A] hover:bg-[#131823] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15]`}
             >
               <div className="relative h-44 w-full overflow-hidden bg-slate-900">
                 <img
                   src={card.image}
                   alt={card.imageAlt}
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0D111A] via-[#0D111A]/25 to-transparent" />
                 <span className="absolute bottom-2 right-3 text-[10px] text-slate-300/80">

@@ -219,7 +219,7 @@ export default function HiddenCostsSection({activeTab, onTabChange}: HiddenCosts
               </div>
 
               <div className="lg:col-span-5 flex flex-col justify-between gap-4">
-                <div className="relative h-60 overflow-hidden rounded-md border border-slate-800 sm:h-64">
+                <div className="relative h-64 overflow-hidden rounded-md border border-slate-800 sm:h-72">
                   {!imgErrMap[selectedCost.id] ? (
                     <img
                       src={selectedCost.imageSrc}
@@ -239,86 +239,13 @@ export default function HiddenCostsSection({activeTab, onTabChange}: HiddenCosts
                   </p>
                 </div>
 
-                <div className="rounded-md border border-slate-800 bg-[#080A0F] p-4">
-                  <p className="text-xs font-medium text-slate-400">
-                    Facility-to-Neighborhood Pathway ({selectedCost.shortLabel})
+                <div className="rounded-md border border-slate-800 bg-[#080A0F] p-4 space-y-2">
+                  <p className="font-mono text-[11px] font-semibold text-[#38BDF8]">
+                    WHY THIS MATTERS LOCALLY ({selectedCost.shortLabel.toUpperCase()})
                   </p>
-                  <svg
-                    viewBox="0 0 420 76"
-                    className="mt-3 h-16 w-full"
-                    role="img"
-                    aria-label={`Diagram illustrating ${selectedCost.shortLabel} flow from data center operations to neighborhood impacts`}
-                  >
-                    <rect
-                      x="4"
-                      y="14"
-                      width="112"
-                      height="48"
-                      rx="6"
-                      fill="#131823"
-                      stroke="#FF6B1A"
-                      strokeOpacity="0.7"
-                    />
-                    <text x="60" y="35" textAnchor="middle" fill="#F8FAFC" fontSize="10" fontWeight="600">
-                      AI Facility
-                    </text>
-                    <text x="60" y="50" textAnchor="middle" fill="#94A3B8" fontSize="9">
-                      20 MW+ Load
-                    </text>
-
-                    <line
-                      x1="116"
-                      y1="38"
-                      x2="162"
-                      y2="38"
-                      stroke="#FACC15"
-                      strokeWidth="1.5"
-                      className="animate-grid-flow"
-                    />
-
-                    <rect
-                      x="162"
-                      y="14"
-                      width="112"
-                      height="48"
-                      rx="6"
-                      fill="#131823"
-                      stroke="#38BDF8"
-                      strokeOpacity="0.65"
-                    />
-                    <text x="218" y="35" textAnchor="middle" fill="#38BDF8" fontSize="10" fontWeight="600">
-                      {selectedCost.shortLabel}
-                    </text>
-                    <text x="218" y="50" textAnchor="middle" fill="#94A3B8" fontSize="9">
-                      Local Impact
-                    </text>
-
-                    <line
-                      x1="274"
-                      y1="38"
-                      x2="316"
-                      y2="38"
-                      stroke="#38BDF8"
-                      strokeWidth="1.5"
-                      className="animate-grid-flow"
-                    />
-
-                    <rect
-                      x="316"
-                      y="14"
-                      width="100"
-                      height="48"
-                      rx="6"
-                      fill="#131823"
-                      stroke="#334155"
-                    />
-                    <text x="366" y="35" textAnchor="middle" fill="#F8FAFC" fontSize="10" fontWeight="600">
-                      City Standards
-                    </text>
-                    <text x="366" y="50" textAnchor="middle" fill="#94A3B8" fontSize="9">
-                      In Effect (Dec 8)
-                    </text>
-                  </svg>
+                  <p className="text-xs leading-relaxed text-slate-300">
+                    {selectedCost.summary}
+                  </p>
                 </div>
               </div>
             </div>
