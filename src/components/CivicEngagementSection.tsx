@@ -311,7 +311,7 @@ export default function CivicEngagementSection({
               <div className="lg:col-span-5 overflow-hidden rounded-lg border border-slate-800 bg-[#0D111A] flex flex-col justify-between">
                 {!cityHallErr ? (
                   <img
-                    src="/src/assets/real/sj_city_hall.jpg"
+                    src="./src/assets/real/sj_city_hall.jpg"
                     alt="Real-life exterior photograph of San Jose City Hall rotunda"
                     referrerPolicy="no-referrer"
                     onError={() => setCityHallErr(true)}

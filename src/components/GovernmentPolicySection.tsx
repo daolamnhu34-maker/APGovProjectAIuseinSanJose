@@ -293,7 +293,7 @@ export default function GovernmentPolicySection({
               <div className="relative h-64 w-full sm:h-72 lg:h-full lg:min-h-[320px]">
                 {!cityHallImgErr ? (
                   <img
-                    src="/src/assets/real/sj_city_hall.jpg"
+                    src="./src/assets/real/sj_city_hall.jpg"
                     alt="Real-life photograph of San Jose City Hall glass rotunda in downtown San Jose"
                     referrerPolicy="no-referrer"
                     onError={() => setCityHallImgErr(true)}

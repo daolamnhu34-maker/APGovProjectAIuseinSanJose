@@ -24,7 +24,7 @@ const CHAPTER_CARDS: ChapterCard[] = [
     chapter: '01. Crossroads',
     title: 'A City at a Crossroads',
     description: 'The Nov 17 temporary moratorium, the Alviso dispute, and the Dec 8 urgency vote.',
-    image: '/src/assets/real/ca_substation.jpg',
+    image: './src/assets/real/ca_substation.jpg',
     imageAlt: 'Real-life California electrical substation and overhead power transmission lines',
     credit: 'Photo: Johan Jönsson (CC BY-SA 4.0)',
   },
@@ -34,7 +34,7 @@ const CHAPTER_CARDS: ChapterCard[] = [
     chapter: '01B. Project Map',
     title: 'Interactive San Jose Site Map',
     description: 'Click documented data center sites from Alviso Baylands to South San Jose.',
-    image: '/src/assets/real/alviso_sj.jpg',
+    image: './src/assets/real/alviso_sj.jpg',
     imageAlt: 'Real-life photograph of Alviso, San Jose baylands and coastal trail',
     credit: 'Photo: Vlad Butsky (CC BY 2.0)',
   },
@@ -44,7 +44,7 @@ const CHAPTER_CARDS: ChapterCard[] = [
     chapter: '02. Energy & Impact',
     title: 'Megawatts, Grid & Environmental Costs',
     description: 'Explore MW vs. MWh consumption charts, 24/7 noise, diesel backup, and cooling water.',
-    image: '/src/assets/real/datacenter_roof.jpg',
+    image: './src/assets/real/datacenter_roof.jpg',
     imageAlt: 'Real-life aerial photo of a data center rooftop with cooling towers and backup generators',
     credit: 'Photo: Rsparks3 (CC0)',
   },
@@ -54,7 +54,7 @@ const CHAPTER_CARDS: ChapterCard[] = [
     chapter: '03. Community',
     title: 'The Community Speaks',
     description: 'Residents, environmental groups, officials, business, AP Gov stance, and informal poll.',
-    image: '/src/assets/real/ca_powerlines.jpg',
+    image: './src/assets/real/ca_powerlines.jpg',
     imageAlt: 'Real-life high-voltage transmission line tower carrying electrical supply in California',
     credit: 'Photo: Wikimedia Commons (CC BY-SA 3.0)',
   },
@@ -64,7 +64,7 @@ const CHAPTER_CARDS: ChapterCard[] = [
     chapter: '04. Policy',
     title: 'Who Has the Power to Change This?',
     description: 'Approved Nov 17 moratorium vs. proposed carbon-neutral, water, and fee standards.',
-    image: '/src/assets/real/sj_city_hall.jpg',
+    image: './src/assets/real/sj_city_hall.jpg',
     imageAlt: 'Real-life photograph of San Jose City Hall glass rotunda',
     credit: 'Photo: HarshLight (CC BY 2.0)',
   },
@@ -74,7 +74,7 @@ const CHAPTER_CARDS: ChapterCard[] = [
     chapter: '05. Take Action',
     title: 'Make Your Voice Count',
     description: 'Contact Senators & Councilmembers, join advocacy campaigns, and write your letter.',
-    image: '/src/assets/real/sj_skyline_wide.jpg',
+    image: './src/assets/real/sj_skyline_wide.jpg',
     imageAlt: 'Real-life panoramic photograph of San Jose and Silicon Valley from the foothills',
     credit: 'Photo: Michael / Wikimedia (CC BY 2.0)',
   },
@@ -90,7 +90,7 @@ export default function HeroSection({onNavigate}: HeroSectionProps) {
         <div className="absolute inset-0">
           {!heroImgError ? (
             <img
-              src="/src/assets/real/sj_skyline_night.jpg"
+              src="./src/assets/real/sj_skyline_night.jpg"
               alt="Real-life night photograph of the San Jose skyline and electrical transmission tower"
               referrerPolicy="no-referrer"
               onError={() => setHeroImgError(true)}

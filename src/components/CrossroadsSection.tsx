@@ -324,7 +324,7 @@ export default function CrossroadsSection({activeTab, onTabChange}: CrossroadsSe
               <div className="relative h-56 overflow-hidden rounded-lg border border-slate-800 bg-[#0D111A]">
                 {!substationErr ? (
                   <img
-                    src="/src/assets/real/ca_substation.jpg"
+                    src="./src/assets/real/ca_substation.jpg"
                     alt="Real-life California PG&E electrical substation and overhead lines at twilight"
                     referrerPolicy="no-referrer"
                     onError={() => setSubstationErr(true)}
@@ -345,7 +345,7 @@ export default function CrossroadsSection({activeTab, onTabChange}: CrossroadsSe
               <div className="relative h-56 overflow-hidden rounded-lg border border-slate-800 bg-[#0D111A]">
                 {!linesErr ? (
                   <img
-                    src="/src/assets/real/ca_powerlines.jpg"
+                    src="./src/assets/real/ca_powerlines.jpg"
                     alt="Real-life high-voltage PG&E 500 kV transmission line tower in California"
                     referrerPolicy="no-referrer"
                     onError={() => setLinesErr(true)}

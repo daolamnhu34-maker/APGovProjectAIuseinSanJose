@@ -422,7 +422,7 @@ export const HIDDEN_COSTS: HiddenCostItem[] = [
       'Proposed rules require 100% carbon-neutral electricity and introduce grid-reliability and community impact fees to offset local infrastructure strain.',
     keyMetricLabel: 'Proposed Standards Threshold',
     keyMetricValue: '20 MW+',
-    imageSrc: '/src/assets/real/datacenter_servers.jpg',
+    imageSrc: './src/assets/real/datacenter_servers.jpg',
     imageAlt: 'Real-life photograph of modern data center server racks and power distribution equipment',
     imageCaption:
       'Real-life data center server room infrastructure requiring uninterrupted electrical distribution (Carl Lender / Wikimedia Commons, CC BY 2.0).',
@@ -449,7 +449,7 @@ export const HIDDEN_COSTS: HiddenCostItem[] = [
       'Proposed standards mandate sound-attenuating barriers, acoustic setbacks, and ongoing noise compliance monitoring.',
     keyMetricLabel: 'Operating Schedule',
     keyMetricValue: '24 / 7',
-    imageSrc: '/src/assets/real/datacenter_roof.jpg',
+    imageSrc: './src/assets/real/datacenter_roof.jpg',
     imageAlt: 'Real-life aerial photograph of a data center rooftop showing rows of cooling fans and backup generators',
     imageCaption:
       'Real-life data center rooftop packed with rows of mechanical chiller fans and standby generators (Rsparks3 / Wikimedia Commons, CC0).',
@@ -476,7 +476,7 @@ export const HIDDEN_COSTS: HiddenCostItem[] = [
       'Proposed standards tighten backup generator emissions rules, encourage non-diesel clean backup systems, and expand public notice radii.',
     keyMetricLabel: 'Primary Local Concern',
     keyMetricValue: 'Backup Diesel',
-    imageSrc: '/src/assets/real/industrial_standby_generator.jpg',
+    imageSrc: './src/assets/real/industrial_standby_generator.jpg',
     imageAlt: 'Real-life photograph of a heavy industrial standby diesel backup generator being installed',
     imageCaption:
       'Real-life industrial standby diesel generator installation—large facilities deploy fleets of these units for outage backup (PEO ACWA / Wikimedia Commons, CC BY 2.0).',
@@ -503,7 +503,7 @@ export const HIDDEN_COSTS: HiddenCostItem[] = [
       'Proposed City Council standards prohibit potable water cooling and prioritize connections to South Bay Water Recycling or waterless closed-loop designs.',
     keyMetricLabel: 'Potable Water Standard',
     keyMetricValue: 'Proposed Ban',
-    imageSrc: '/src/assets/real/datacenter_cooling.jpg',
+    imageSrc: './src/assets/real/datacenter_cooling.jpg',
     imageAlt: 'Real-life photograph of industrial data center rooftop cooling towers',
     imageCaption:
       'Real-life rooftop data center cooling tower array used to reject continuous server heat (Rsparks3 / Wikimedia Commons, CC0).',

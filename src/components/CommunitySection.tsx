@@ -240,7 +240,7 @@ export default function CommunitySection({activeTab, onTabChange}: CommunitySect
                 <div className="relative h-48 w-full">
                   {!alvisoImgErr ? (
                     <img
-                      src="/src/assets/real/alviso_sj.jpg"
+                      src="./src/assets/real/alviso_sj.jpg"
                       alt="Real-life photograph of Alviso baylands and trail in North San Jose, California"
                       referrerPolicy="no-referrer"
                       onError={() => setAlvisoImgErr(true)}

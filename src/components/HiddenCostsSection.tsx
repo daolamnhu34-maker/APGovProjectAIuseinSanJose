@@ -335,7 +335,7 @@ export default function HiddenCostsSection({activeTab, onTabChange}: HiddenCosts
             <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div className="card-hover-sheen overflow-hidden rounded-lg border border-slate-800 bg-[#080A0F]">
                 <img
-                  src="/src/assets/real/datacenter_servers.jpg"
+                  src="./src/assets/real/datacenter_servers.jpg"
                   alt="Real-life server racks inside a data center"
                   referrerPolicy="no-referrer"
                   className="h-56 w-full object-cover"
@@ -351,7 +351,7 @@ export default function HiddenCostsSection({activeTab, onTabChange}: HiddenCosts
 
               <div className="card-hover-sheen overflow-hidden rounded-lg border border-slate-800 bg-[#080A0F]">
                 <img
-                  src="/src/assets/real/datacenter_roof.jpg"
+                  src="./src/assets/real/datacenter_roof.jpg"
                   alt="Real-life aerial photo of data center rooftop cooling and generators"
                   referrerPolicy="no-referrer"
                   className="h-56 w-full object-cover"
@@ -367,7 +367,7 @@ export default function HiddenCostsSection({activeTab, onTabChange}: HiddenCosts
 
               <div className="card-hover-sheen overflow-hidden rounded-lg border border-slate-800 bg-[#080A0F]">
                 <img
-                  src="/src/assets/real/industrial_standby_generator.jpg"
+                  src="./src/assets/real/industrial_standby_generator.jpg"
                   alt="Real-life standby diesel generator unit being installed"
                   referrerPolicy="no-referrer"
                   className="h-56 w-full object-cover"
@@ -383,7 +383,7 @@ export default function HiddenCostsSection({activeTab, onTabChange}: HiddenCosts
 
               <div className="card-hover-sheen overflow-hidden rounded-lg border border-slate-800 bg-[#080A0F]">
                 <img
-                  src="/src/assets/real/datacenter_cooling.jpg"
+                  src="./src/assets/real/datacenter_cooling.jpg"
                   alt="Real-life data center rooftop cooling towers"
                   referrerPolicy="no-referrer"
                   className="h-56 w-full object-cover"
