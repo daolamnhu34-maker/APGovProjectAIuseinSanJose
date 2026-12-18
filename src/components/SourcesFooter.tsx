@@ -17,17 +17,18 @@ export default function SourcesFooter({
           <>
             <div className="max-w-3xl">
               <p className="text-xs font-medium tracking-wider text-[#FF6B1A]">
-                06. Sources &amp; Citations{' '}
+                06. Sources and Citations{' '}
                 <span aria-hidden="true" className="mx-2 text-slate-600">/</span>{' '}
-                <span className="text-slate-400">Public Record &amp; News</span>
+                <span className="text-slate-400">Public Record and News</span>
               </p>
               <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-                SOURCES &amp; FURTHER READING
+                SOURCES AND FURTHER READING
               </h1>
               <p className="mt-3 text-sm leading-relaxed text-slate-400">
                 All factual claims in this AP Government project come from news reporting, official
-                City of San Jose records, and campus/community coverage. Documentary photos are from
-                Wikimedia Commons under open Creative Commons or CC0 licenses.
+                City of San Jose and California Energy Commission records, and local campus
+                reporting. Documentary photos are from Wikimedia Commons under open Creative Commons
+                or CC0 licenses.
               </p>
             </div>
 
@@ -82,7 +83,7 @@ export default function SourcesFooter({
                 POWERING AI, AT WHAT COST?
               </p>
               <p className="mt-1 text-xs text-slate-400">
-                AP Government Civic Engagement Project · San Jose Data Centers &amp; City Council
+                AP Government Civic Engagement Project · San Jose Data Centers and City Council
                 Standards · Updated Dec 2026
               </p>
             </div>

@@ -50,7 +50,7 @@ export default function PagePager({activePage, onNavigate}: PagePagerProps) {
                 Next Chapter · {nextPage.chapterNumber}
               </p>
               <p className="font-display text-sm font-bold text-white group-hover:text-[#FACC15]">
-                {nextPage.label} — {nextPage.subtitle}
+                {nextPage.label}: {nextPage.subtitle}
               </p>
             </div>
             <ArrowRight

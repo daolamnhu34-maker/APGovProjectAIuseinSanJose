@@ -23,29 +23,29 @@ const CHAPTER_CARDS: ChapterCard[] = [
     subTab: 'brief',
     chapter: '01. Crossroads',
     title: 'A City at a Crossroads',
-    description: 'The Nov 17 freeze, Alviso dispute, and the 10–1 Dec 8 vote lifting the pause.',
+    description: 'The Nov 17 freeze, Alviso dispute, and the 10 to 1 Dec 8 vote lifting the pause.',
     image: './src/assets/real/ca_substation.jpg',
-    imageAlt: 'Real-life California electrical substation and overhead power transmission lines',
-    credit: 'Photo: Johan Jönsson (CC BY-SA 4.0)',
+    imageAlt: 'Actual California electrical substation and overhead power transmission lines',
+    credit: 'Photo: Johan Jönsson (CC ShareAlike 4.0)',
   },
   {
     id: 'crossroads',
     subTab: 'map',
-    chapter: '01B. Project Map',
-    title: 'Interactive San Jose Site Map',
-    description: 'Click documented data center sites from Alviso Baylands to South San Jose.',
+    chapter: '01B. Locations',
+    title: 'San Jose Sites Guide',
+    description: 'Browse documented data center sites from Alviso Baylands to South San Jose.',
     image: './src/assets/real/alviso_sj.jpg',
-    imageAlt: 'Real-life photograph of Alviso, San Jose baylands and coastal trail',
+    imageAlt: 'Actual photograph of Alviso, San Jose baylands and coastal trail',
     credit: 'Photo: Vlad Butsky (CC BY 2.0)',
   },
   {
     id: 'hidden-costs',
     subTab: 'energy-dashboard',
-    chapter: '02. Energy & Impact',
-    title: 'Megawatts, Grid & Environmental Costs',
+    chapter: '02. Energy and Impact',
+    title: 'Megawatts, Grid and Environmental Costs',
     description: 'Explore MW vs. MWh consumption charts, 24/7 noise, diesel backup, and cooling water.',
     image: './src/assets/real/datacenter_roof.jpg',
-    imageAlt: 'Real-life aerial photo of a data center rooftop with cooling towers and backup generators',
+    imageAlt: 'Actual aerial photo of a data center rooftop with cooling towers and backup generators',
     credit: 'Photo: Rsparks3 (CC0)',
   },
   {
@@ -53,19 +53,19 @@ const CHAPTER_CARDS: ChapterCard[] = [
     subTab: 'perspectives',
     chapter: '03. Community',
     title: 'The Community Speaks',
-    description: 'Residents, environmental groups, officials, union labor, AP Gov stance, and poll.',
+    description: 'Residents, environmental groups, officials, union labor, my personal opinion, and poll.',
     image: './src/assets/real/ca_powerlines.jpg',
-    imageAlt: 'Real-life high-voltage transmission line tower carrying electrical supply in California',
-    credit: 'Photo: Wikimedia Commons (CC BY-SA 3.0)',
+    imageAlt: 'Actual high voltage transmission line tower carrying electrical supply in California',
+    credit: 'Photo: Wikimedia Commons (CC ShareAlike 3.0)',
   },
   {
     id: 'policy',
     subTab: 'standards',
     chapter: '04. Policy',
     title: 'Who Has the Power to Change This?',
-    description: 'Dec 8 adopted 10–1 standards vs. the rejected 45-day moratorium extension.',
+    description: 'Dec 8 adopted 10 to 1 standards vs. the rejected 45 day moratorium extension.',
     image: './src/assets/real/sj_city_hall.jpg',
-    imageAlt: 'Real-life photograph of San Jose City Hall glass rotunda',
+    imageAlt: 'Actual photograph of San Jose City Hall glass rotunda',
     credit: 'Photo: HarshLight (CC BY 2.0)',
   },
   {
@@ -73,10 +73,10 @@ const CHAPTER_CARDS: ChapterCard[] = [
     subTab: 'outreach',
     chapter: '05. Take Action',
     title: 'Make Your Voice Count',
-    description: 'Contact Senators & Councilmembers, join advocacy campaigns, and write your letter.',
+    description: 'Contact Senators and Councilmembers, track city hearings, and write your letter.',
     image: './src/assets/real/sj_skyline_wide.jpg',
-    imageAlt: 'Real-life panoramic photograph of San Jose and Silicon Valley from the foothills',
-    credit: 'Photo: Michael / Wikimedia (CC BY 2.0)',
+    imageAlt: 'Actual panoramic photograph of San Jose and Silicon Valley from the foothills',
+    credit: 'Photo: Michael via Wikimedia (CC BY 2.0)',
   },
 ];
 
@@ -85,13 +85,13 @@ export default function HeroSection({onNavigate}: HeroSectionProps) {
 
   return (
     <section id="top" className="animate-page-enter relative overflow-hidden bg-[#080A0F]">
-      {/* Dramatic Hero Canvas with real San Jose skyline photograph */}
+      {/* Hero Canvas with San Jose skyline photograph */}
       <div className="relative border-b border-slate-800/80">
         <div className="absolute inset-0">
           {!heroImgError ? (
             <img
               src="./src/assets/real/sj_skyline_night.jpg"
-              alt="Real-life night photograph of the San Jose skyline and electrical transmission tower"
+              alt="Actual night photograph of the San Jose skyline and electrical transmission tower"
               referrerPolicy="no-referrer"
               onError={() => setHeroImgError(true)}
               className="h-full w-full object-cover object-center opacity-50"
@@ -99,32 +99,8 @@ export default function HeroSection({onNavigate}: HeroSectionProps) {
           ) : (
             <div className="h-full w-full bg-gradient-to-br from-[#0D111A] via-[#131823] to-[#080A0F]" />
           )}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#080A0F]/85 via-[#080A0F]/65 to-[#080A0F]" />
-          <div className="bg-grid-pattern absolute inset-0 opacity-40" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#080A0F]/80 via-[#080A0F]/65 to-[#080A0F]" />
         </div>
-
-        {/* Subtle static electrical grid accent SVG */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1440 760"
-          preserveAspectRatio="xMidYMid slice"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-55"
-        >
-          <path
-            d="M 80 560 C 280 480, 420 510, 620 420 C 820 330, 1020 360, 1360 220"
-            fill="none"
-            stroke="rgba(255, 107, 26, 0.35)"
-            strokeWidth="1.5"
-            className="animate-grid-flow"
-          />
-          <path
-            d="M 140 640 C 380 580, 560 540, 790 480 C 980 430, 1180 440, 1380 340"
-            fill="none"
-            stroke="rgba(56, 189, 248, 0.35)"
-            strokeWidth="1.5"
-            className="animate-grid-flow"
-          />
-        </svg>
 
         <div className="relative z-10 mx-auto max-w-[1200px] px-4 pt-14 pb-12 sm:px-6 sm:pt-20 sm:pb-16 lg:px-8 lg:pt-24">
           <div className="max-w-3xl">
@@ -144,7 +120,7 @@ export default function HeroSection({onNavigate}: HeroSectionProps) {
             </h1>
 
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
-              Behind every AI-generated answer is a massive infrastructure that consumes electricity,
+              Behind every AI generated answer is a massive infrastructure that consumes electricity,
               requires cooling, and puts pressure on local communities. San Jose is facing an
               important question: How much should the city sacrifice to power the future of AI?
             </p>
@@ -165,7 +141,7 @@ export default function HeroSection({onNavigate}: HeroSectionProps) {
                 className="inline-flex items-center gap-2 rounded-md border border-[#38BDF8]/60 bg-[#0D111A]/85 px-5 py-4 text-xs font-semibold tracking-wide text-[#38BDF8] whitespace-nowrap shrink-0 transition-colors hover:bg-[#38BDF8] hover:text-[#080A0F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
               >
                 <MapPin className="h-4 w-4" aria-hidden="true" />
-                <span>View San Jose Map</span>
+                <span>View San Jose Sites</span>
               </button>
 
               <button
@@ -180,7 +156,7 @@ export default function HeroSection({onNavigate}: HeroSectionProps) {
 
             <p className="mt-5 text-[11px] text-slate-400">
               Background Photo: Downtown San Jose skyline and power transmission lines at twilight
-              (Ben Loomis / Wikimedia Commons, CC BY 2.0).
+              (Ben Loomis, Wikimedia Commons, CC BY 2.0).
             </p>
           </div>
 
@@ -189,7 +165,7 @@ export default function HeroSection({onNavigate}: HeroSectionProps) {
             <div className="animate-stagger-1 bg-[#0D111A]/95 p-5 sm:p-6">
               <p className="text-xs font-medium text-slate-400">Pipeline Reopened Under New Rules</p>
               <p className="mt-2 font-mono text-2xl font-semibold text-[#FACC15] tabular-nums sm:text-3xl">
-                ~12 Proposals
+                Roughly 12 Proposals
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
                 Active projects eligible to proceed subject to San Jose&rsquo;s adopted uniform standards
@@ -199,17 +175,17 @@ export default function HeroSection({onNavigate}: HeroSectionProps) {
             <div className="animate-stagger-2 bg-[#0D111A]/95 p-5 sm:p-6">
               <p className="text-xs font-medium text-slate-400">Temporary Freeze Window</p>
               <p className="mt-2 font-mono text-2xl font-semibold text-[#38BDF8] tabular-nums sm:text-3xl">
-                Nov 17 – Dec 8
+                Nov 17 to Dec 8
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-                3-week emergency pause lifted after Dec 8 adoption (45-day extension rejected)
+                3 week emergency pause lifted after Dec 8 adoption (45 day extension rejected)
               </p>
             </div>
 
             <div className="animate-stagger-3 bg-[#0D111A]/95 p-5 sm:p-6">
               <p className="text-xs font-medium text-slate-400">Dec 8 Final Council Vote</p>
               <p className="mt-2 font-mono text-2xl font-semibold text-[#FF6B1A] tabular-nums sm:text-3xl">
-                Passed 10–1
+                Passed 10 to 1
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
                 Uniform standards adopted immediately; Pamela Campos cast the sole dissenting vote
@@ -224,12 +200,14 @@ export default function HeroSection({onNavigate}: HeroSectionProps) {
         <div className="mb-10 flex flex-col gap-4 rounded-lg border border-slate-800 bg-[#0D111A] p-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-wider text-[#FACC15]">
-              WHY THIS MATTERS TO EVERYDAY SAN JOSE RESIDENTS
+              WHY I CHOSE THIS TOPIC · AP GOVERNMENT PROJECT
             </p>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
-              Every AI prompt runs on physical facilities competing for local electricity, drinking
-              water reserves, and clean neighborhood air. Read our AP Government student civic stance
-              and see who is impacted most.
+              As a student living in Silicon Valley, I use AI tools almost every day, yet I rarely
+              think about the physical buildings, electricity, and water needed behind the screen.
+              When San Jose debated roughly 12 new data center proposals in late 2026, I chose this
+              topic to examine how interest groups and factions, branches of government, and public
+              policy shape real decisions in local government.
             </p>
           </div>
           <button
@@ -237,7 +215,7 @@ export default function HeroSection({onNavigate}: HeroSectionProps) {
             onClick={() => onNavigate('community', 'student-take')}
             className="inline-flex items-center gap-2 rounded-md border border-[#FF6B1A]/70 bg-[#131823] px-4 py-2.5 text-xs font-semibold text-[#FACC15] whitespace-nowrap shrink-0 hover:bg-[#FF6B1A] hover:text-[#080A0F] transition-colors"
           >
-            <span>Read AP Gov Student Take</span>
+            <span>Read My Personal Opinion</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
@@ -291,7 +269,7 @@ export default function HeroSection({onNavigate}: HeroSectionProps) {
                 </div>
 
                 <div className="mt-5 flex items-center gap-2 text-xs font-semibold text-[#38BDF8]">
-                  <span>Open Dashboard</span>
+                  <span>Read Section</span>
                   <ArrowRight
                     className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
                     aria-hidden="true"

@@ -17,7 +17,7 @@ interface GovernmentPolicySectionProps {
 
 const TABS = [
   {id: 'standards', label: 'Adopted Rules vs. Rejected Pause'},
-  {id: 'local-gov', label: 'City Council Role & Oversight'},
+  {id: 'local-gov', label: 'Local Government Role and Oversight'},
 ];
 
 const POLICY_ICONS: Record<string, typeof Leaf> = {
@@ -43,7 +43,7 @@ export default function GovernmentPolicySection({
         <div className="flex flex-col gap-6 border-b border-slate-800/80 pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="text-xs font-medium tracking-wider text-[#FF6B1A]">
-              04. Government Response &amp; Authority{' '}
+              04. Government Response and Authority{' '}
               <span aria-hidden="true" className="mx-2 text-slate-600">/</span>{' '}
               <span className="text-[#38BDF8]">Adopted Dec 8 Standards vs. Rejected Extension</span>
             </p>
@@ -79,24 +79,25 @@ export default function GovernmentPolicySection({
           </div>
         </div>
 
-        {/* Sub-view 1: Adopted Dec 8 Standards vs. Rejected 45-Day Extension */}
+        {/* Subview 1: Adopted Dec 8 Standards vs. Rejected 45 Day Extension */}
         {activeTab === 'standards' && (
           <div key="standards" className="animate-page-enter mt-10 space-y-8">
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="rounded-lg border border-[#38BDF8]/50 bg-[#080A0F] p-5">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs font-bold text-[#38BDF8]">
-                    ADOPTED 10–1 · IN EFFECT (DEC 8, 2026)
+                    ADOPTED 10 to 1 · IN EFFECT (DEC 8, 2026)
                   </span>
                   <CheckCircle2 className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
                 </div>
                 <h2 className="mt-2 font-display text-lg font-bold text-white">
-                  Data Center Uniform Standards &amp; Moratorium Lifted
+                  Data Center Uniform Standards and Moratorium Lifted
                 </h2>
                 <p className="mt-2 text-xs leading-relaxed text-slate-300">
-                  Approved 10–1 by San Jose City Council and effective immediately. The ordinance
-                  enacts renewable energy, recycled water, 55 dB noise, 1,500-ft notice, union
-                  labor, and fee rules while ending the Nov 17 freeze for ~12 queued projects.
+                  Approved 10 to 1 by San Jose City Council and effective immediately. The urgency
+                  ordinance enacts renewable energy, recycled water, 55 dB noise, 1,500 foot notice,
+                  union labor, and fee rules while ending the Nov 17 freeze for roughly 12 queued
+                  projects.
                 </p>
                 <a
                   href="https://www.sanjoseca.gov/your-government/departments-offices/planning-building-code-enforcement/planning-division/data-center-and-other-large-energy-use-projects"
@@ -112,17 +113,17 @@ export default function GovernmentPolicySection({
               <div className="rounded-lg border border-[#FF6B1A]/60 bg-[#080A0F] p-5">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs font-bold text-[#FF6B1A]">
-                    REJECTED · 1–10 (DEC 8, 2026)
+                    REJECTED · 1 to 10 (DEC 8, 2026)
                   </span>
                   <XCircle className="h-4 w-4 text-[#FF6B1A]" aria-hidden="true" />
                 </div>
                 <h2 className="mt-2 font-display text-lg font-bold text-white">
-                  Proposed 45-Day Extended Moratorium
+                  Proposed 45 Day Extended Moratorium
                 </h2>
                 <p className="mt-2 text-xs leading-relaxed text-slate-300">
                   Introduced by District 2 Councilmember Pamela Campos alongside community demands
                   for deeper cumulative impact study. The extension failed to gain Council support,
-                  leaving Campos as the sole dissenting vote (10–1).
+                  leaving Campos as the sole dissenting vote (10 to 1).
                 </p>
                 <a
                   href="https://thesantaclara.org/city-of-san-jose-passes-new-datacenter-regulations/"
@@ -130,17 +131,18 @@ export default function GovernmentPolicySection({
                   rel="noopener noreferrer"
                   className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[#FACC15] hover:underline"
                 >
-                  <span>Source: The Santa Clara · KQED</span>
+                  <span>Source: The Santa Clara and KQED</span>
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
               </div>
             </div>
 
             <p className="max-w-3xl text-base leading-relaxed text-slate-300">
-              While state agencies oversee regional utilities and wholesale power markets, the{' '}
-              <strong className="font-semibold text-white">San Jose City Council</strong> controls
-              municipal zoning, land-use permits, and local impact fees. Select any adopted policy
-              below to inspect how it works, resident effects, and remaining trade-offs.
+              While state agencies oversee regional utilities and wholesale power markets,{' '}
+              <strong className="font-semibold text-white">local government</strong> in San Jose
+              controls land use zoning, conditional permits, and local impact fees. Select any
+              adopted policy below to inspect how it works, resident effects, and remaining trade
+              offs.
             </p>
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -225,7 +227,7 @@ export default function GovernmentPolicySection({
                         </div>
                         <div className="border-t border-slate-800/80 pt-3">
                           <h3 className="text-xs font-semibold tracking-wider text-slate-400">
-                            KEY TRADE-OFFS
+                            KEY TRADE OFFS
                           </h3>
                           <p className="mt-1.5 leading-relaxed text-slate-400">
                             {policy.tradeoffs}
@@ -238,18 +240,18 @@ export default function GovernmentPolicySection({
               })}
             </div>
 
-            {/* Thoughtful Perspectives on the Policy Outcome */}
+            {/* Different Viewpoints on the Policy Outcome */}
             <div className="rounded-lg border border-slate-800 bg-[#080A0F] p-6">
               <p className="font-mono text-xs font-semibold text-[#FACC15]">
                 DIFFERENT VIEWPOINTS ON THE DEC 8 POLICY PACKAGE
               </p>
               <div className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-3">
                 <div>
-                  <h3 className="text-sm font-bold text-white">City Leaders &amp; Developers</h3>
+                  <h3 className="text-sm font-bold text-white">City Leaders and Developers</h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-                    Supporters view the 10–1 ordinance as a realistic middle ground: requiring clean
-                    power, recycled water, and fees without pushing regional computing growth out of
-                    San Jose{' '}
+                    Supporters view the 10 to 1 ordinance as a realistic middle ground, requiring
+                    clean power, recycled water, and fees without pushing regional computing growth
+                    out of San Jose{' '}
                     <a
                       href="https://www.kqed.org/news/12113263/san-jose-approves-data-center-standards-bucking-moratorium-trend"
                       target="_blank"
@@ -262,10 +264,10 @@ export default function GovernmentPolicySection({
                   </p>
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-white">Union Trades &amp; Workers</h3>
+                  <h3 className="text-sm font-bold text-white">Union Trades and Workers</h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
                     Local labor unions backed adopting the standards immediately because prevailing
-                    wage, local hiring, and apprenticeship rules tie ~12 builds to union jobs{' '}
+                    wage, local hiring, and apprenticeship rules tie roughly 12 builds to union jobs{' '}
                     <a
                       href="https://thesantaclara.org/city-of-san-jose-passes-new-datacenter-regulations/"
                       target="_blank"
@@ -278,10 +280,10 @@ export default function GovernmentPolicySection({
                   </p>
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-white">Residents &amp; Climate Advocates</h3>
+                  <h3 className="text-sm font-bold text-white">Residents and Climate Advocates</h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
                     Critics argue that individual project reviews ignore cumulative grid strain and
-                    that a 55 dB limit does not stop low-frequency infrasound near neighborhoods{' '}
+                    that a 55 dB limit does not stop low frequency infrasound near neighborhoods{' '}
                     <a
                       href="https://sanjosespotlight.com/san-jose-adopts-development-standards-for-data-centers/"
                       target="_blank"
@@ -298,7 +300,7 @@ export default function GovernmentPolicySection({
           </div>
         )}
 
-        {/* Sub-view 2: City Council Role & Oversight */}
+        {/* Subview 2: Local Government Role, Branches of Government and Oversight */}
         {activeTab === 'local-gov' && (
           <div
             key="local-gov"
@@ -306,23 +308,39 @@ export default function GovernmentPolicySection({
           >
             <div className="lg:col-span-7 flex flex-col justify-center space-y-5">
               <p className="text-xs font-semibold tracking-wider text-[#38BDF8]">
-                SAN JOSE CITY COUNCIL&rsquo;S ZONING &amp; PERMITTING AUTHORITY
+                BRANCHES OF GOVERNMENT AND LOCAL PUBLIC POLICY
               </p>
               <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
-                Why Local Decisions and Ongoing Oversight Still Matter
+                How Local Government Branches Share Power and Oversight
               </h2>
               <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
-                While California energy agencies regulate wholesale utilities and transmission lines,
-                the <strong className="text-white">San Jose City Council</strong> controls local
-                zoning ordinances, conditional land-use permits, noise limits, and municipal
-                development impact fees.
+                San Jose&rsquo;s data center rules show how <strong className="text-white">branches of government</strong>{' '}
+                operate inside <strong className="text-white">local government</strong>. The{' '}
+                <strong className="text-white">San Jose City Council</strong> acts as the legislative
+                body, passing zoning ordinances, local development fees, and public policy rules
+                such as the December 8 Large Energy Projects Uniform Development Standards.
               </p>
               <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
-                Even after Council voted 10–1 on <strong className="text-white">December 8, 2026</strong>{' '}
-                to adopt uniform standards and lift the three-week freeze, each of the ~12 queued
-                data centers still undergoes individual permitting review—where neighbors within the
-                expanded <strong className="text-white">1,500-foot</strong> notice radius can attend
-                hearings and scrutinize annual water, noise, and energy compliance.
+                Meanwhile, the Mayor helps guide city priorities while executive departments,
+                including the Planning Division, Code Enforcement, and San José Clean Energy, carry
+                out permit reviews and annual compliance audits{' '}
+                <a
+                  href="https://www.sanjoseinside.com/news/san-jose-oks-strict-rules-on-new-data-centers/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-[#38BDF8] hover:underline"
+                >
+                  [San Jose Inside]
+                </a>
+                . At the state level, agencies like the California Energy Commission license major
+                facilities while courts review legal challenges if disputes arise.
+              </p>
+              <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
+                Even after Council voted 10 to 1 on <strong className="text-white">December 8, 2026</strong>{' '}
+                to lift the three week pause, each of the roughly 12 queued projects must still
+                undergo individual permitting, where residents within the expanded{' '}
+                <strong className="text-white">1,500 foot</strong> notice radius can appeal projects
+                to the City Council and demand active public enforcement.
               </p>
 
               <div className="pt-2 flex flex-wrap gap-3">
@@ -352,7 +370,7 @@ export default function GovernmentPolicySection({
                 {!cityHallImgErr ? (
                   <img
                     src="./src/assets/real/sj_city_hall.jpg"
-                    alt="Real-life photograph of San Jose City Hall glass rotunda in downtown San Jose"
+                    alt="Actual photograph of San Jose City Hall glass rotunda in downtown San Jose"
                     referrerPolicy="no-referrer"
                     onError={() => setCityHallImgErr(true)}
                     className="h-full w-full object-cover"
@@ -364,8 +382,8 @@ export default function GovernmentPolicySection({
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#080A0F] via-[#080A0F]/25 to-transparent" />
                 <p className="absolute bottom-4 left-4 right-4 text-xs italic text-slate-200">
-                  Fig. 4 — San Jose City Hall rotunda, where City Council voted 10–1 on December 8,
-                  2026 to enact data center standards (HarshLight / Wikimedia Commons, CC BY 2.0).
+                  Fig. 4: San Jose City Hall rotunda, where City Council voted 10 to 1 on December 8,
+                  2026 to enact data center standards (HarshLight, Wikimedia Commons, CC BY 2.0).
                 </p>
               </div>
             </div>

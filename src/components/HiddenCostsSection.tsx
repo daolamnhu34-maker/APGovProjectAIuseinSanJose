@@ -9,9 +9,9 @@ interface HiddenCostsSectionProps {
 }
 
 const TABS = [
-  {id: 'energy-dashboard', label: 'Energy & Megawatt Dashboard'},
+  {id: 'energy-dashboard', label: 'Energy and Megawatt Dashboard'},
   {id: 'explorer', label: 'Environmental Impact (4 Pillars)'},
-  {id: 'gallery', label: 'Real Infrastructure Photos'},
+  {id: 'gallery', label: 'Actual Infrastructure Photos'},
 ];
 
 const COST_ICONS: Record<HiddenCostItem['id'], typeof Zap> = {
@@ -38,9 +38,9 @@ export default function HiddenCostsSection({activeTab, onTabChange}: HiddenCosts
         <div className="flex flex-col gap-6 border-b border-slate-800/80 pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="text-xs font-medium tracking-wider text-[#FF6B1A]">
-              02. Energy &amp; Environmental Impact{' '}
+              02. Energy and Environmental Impact{' '}
               <span aria-hidden="true" className="mx-2 text-slate-600">/</span>{' '}
-              <span className="text-[#38BDF8]">Power Grid, Water, Noise &amp; Air</span>
+              <span className="text-[#38BDF8]">Power Grid, Water, Noise and Air</span>
             </p>
             <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
               WHAT DOES IT COST TO POWER AI?
@@ -74,10 +74,10 @@ export default function HiddenCostsSection({activeTab, onTabChange}: HiddenCosts
           </div>
         </div>
 
-        {/* Sub-view 1: Energy & Megawatt Dashboard */}
+        {/* Subview 1: Energy and Megawatt Dashboard */}
         {activeTab === 'energy-dashboard' && <EnergyDashboard />}
 
-        {/* Sub-view 2: Interactive 4-Pillar Environmental Impact Explorer */}
+        {/* Subview 2: 4 Pillar Environmental Impact Explorer */}
         {activeTab === 'explorer' && (
           <div key="explorer" className="animate-page-enter mt-10">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -164,7 +164,7 @@ export default function HiddenCostsSection({activeTab, onTabChange}: HiddenCosts
                   </h2>
                 </div>
 
-                {/* Visual 3-step Storytelling Chain */}
+                {/* Visual 3 step Storytelling Chain */}
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   {selectedCost.visualSteps.map((vs, stepIdx) => (
                     <div
@@ -208,7 +208,7 @@ export default function HiddenCostsSection({activeTab, onTabChange}: HiddenCosts
                     </div>
                     <div>
                       <h3 className="text-xs font-semibold tracking-wider text-[#38BDF8]">
-                        PROPOSED POLICY RESPONSE
+                        ADOPTED POLICY RESPONSE
                       </h3>
                       <p className="mt-2 text-sm leading-relaxed text-slate-300">
                         {selectedCost.policyConnection}
@@ -252,25 +252,26 @@ export default function HiddenCostsSection({activeTab, onTabChange}: HiddenCosts
           </div>
         )}
 
-        {/* Sub-view 3: Real Infrastructure Photos */}
+        {/* Subview 3: Actual Infrastructure Photos */}
         {activeTab === 'gallery' && (
           <div key="gallery" className="animate-page-enter mt-10">
             <p className="text-sm leading-relaxed text-slate-300 max-w-2xl">
-              Real-life documentary photographs showing the physical machinery—server halls, cooling
-              towers, rooftop fan rows, and diesel standby units—behind everyday AI queries.
+              Actual documentary photographs showing the physical machinery behind everyday AI
+              queries, including server halls, cooling towers, rooftop fan rows, and diesel standby
+              units.
             </p>
             <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div className="card-hover-sheen overflow-hidden rounded-lg border border-slate-800 bg-[#080A0F]">
                 <img
                   src="./src/assets/real/datacenter_servers.jpg"
-                  alt="Real-life server racks inside a data center"
+                  alt="Actual server racks inside a data center"
                   referrerPolicy="no-referrer"
                   className="h-56 w-full object-cover"
                 />
                 <div className="p-4">
-                  <p className="font-display text-sm font-bold text-white">Server &amp; Power Distribution</p>
+                  <p className="font-display text-sm font-bold text-white">Server and Power Distribution</p>
                   <p className="mt-1 text-xs text-slate-400">
-                    High-density compute aisles draw nonstop 20 MW+ electrical loads (Carl Lender /
+                    Dense compute aisles draw nonstop electrical loads of 10 MW or more (Carl Lender,
                     Wikimedia Commons, CC BY 2.0).
                   </p>
                 </div>
@@ -279,15 +280,15 @@ export default function HiddenCostsSection({activeTab, onTabChange}: HiddenCosts
               <div className="card-hover-sheen overflow-hidden rounded-lg border border-slate-800 bg-[#080A0F]">
                 <img
                   src="./src/assets/real/datacenter_roof.jpg"
-                  alt="Real-life aerial photo of data center rooftop cooling and generators"
+                  alt="Actual aerial photo of data center rooftop cooling and generators"
                   referrerPolicy="no-referrer"
                   className="h-56 w-full object-cover"
                 />
                 <div className="p-4">
-                  <p className="font-display text-sm font-bold text-white">Rooftop Chiller &amp; Generator Rows</p>
+                  <p className="font-display text-sm font-bold text-white">Rooftop Chiller and Generator Rows</p>
                   <p className="mt-1 text-xs text-slate-400">
                     Continuous rooftop fan banks and standby generator rows generate 24/7 ambient hum
-                    (Rsparks3 / Wikimedia Commons, CC0).
+                    (Rsparks3, Wikimedia Commons, CC0).
                   </p>
                 </div>
               </div>
@@ -295,7 +296,7 @@ export default function HiddenCostsSection({activeTab, onTabChange}: HiddenCosts
               <div className="card-hover-sheen overflow-hidden rounded-lg border border-slate-800 bg-[#080A0F]">
                 <img
                   src="./src/assets/real/industrial_standby_generator.jpg"
-                  alt="Real-life standby diesel generator unit being installed"
+                  alt="Actual standby diesel generator unit being installed"
                   referrerPolicy="no-referrer"
                   className="h-56 w-full object-cover"
                 />
@@ -303,7 +304,7 @@ export default function HiddenCostsSection({activeTab, onTabChange}: HiddenCosts
                   <p className="font-display text-sm font-bold text-white">Industrial Standby Diesel Units</p>
                   <p className="mt-1 text-xs text-slate-400">
                     Backup generators raise neighborhood particulate emissions concerns during testing
-                    and outages (PEO ACWA / Wikimedia Commons, CC BY 2.0).
+                    and outages (PEO ACWA, Wikimedia Commons, CC BY 2.0).
                   </p>
                 </div>
               </div>
@@ -311,7 +312,7 @@ export default function HiddenCostsSection({activeTab, onTabChange}: HiddenCosts
               <div className="card-hover-sheen overflow-hidden rounded-lg border border-slate-800 bg-[#080A0F]">
                 <img
                   src="./src/assets/real/datacenter_cooling.jpg"
-                  alt="Real-life data center rooftop cooling towers"
+                  alt="Actual data center rooftop cooling towers"
                   referrerPolicy="no-referrer"
                   className="h-56 w-full object-cover"
                 />
@@ -319,7 +320,7 @@ export default function HiddenCostsSection({activeTab, onTabChange}: HiddenCosts
                   <p className="font-display text-sm font-bold text-white">Evaporative Cooling Arrays</p>
                   <p className="mt-1 text-xs text-slate-400">
                     Cooling requirements drove San Jose&rsquo;s adopted Dec 8 ban on using potable
-                    drinking water (Rsparks3 / Wikimedia Commons, CC0).
+                    drinking water (Rsparks3, Wikimedia Commons, CC0).
                   </p>
                 </div>
               </div>

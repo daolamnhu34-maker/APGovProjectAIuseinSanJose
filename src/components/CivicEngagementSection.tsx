@@ -4,7 +4,6 @@ import {
   CalendarDays,
   Megaphone,
   Landmark,
-  Search,
   Copy,
   Check,
   Mail,
@@ -17,7 +16,7 @@ interface CivicEngagementSectionProps {
 }
 
 const TABS = [
-  {id: 'outreach', label: 'Council Resources & Campaigns'},
+  {id: 'outreach', label: 'Council Resources and Oversight'},
   {id: 'letter', label: 'Against or For? Write a Letter'},
 ];
 
@@ -46,10 +45,10 @@ const REPRESENTATIVE_LINKS = [
     url: 'https://www.senate.ca.gov/senators',
   },
   {
-    label: 'Find Your San Jose City Council District & Councilmember',
+    label: 'Find Your San Jose City Council District and Councilmember',
     badge: 'Local · City of San Jose',
     description:
-      'Locate your San Jose City Councilmember to follow permit hearings for ~12 queued projects after the December 8 vote.',
+      'Locate your San Jose City Councilmember to follow permit hearings for roughly 12 queued projects after the December 8 vote.',
     url: 'https://www.sanjoseca.gov/your-government/appointees/city-clerk/council-district-locator',
   },
 ];
@@ -59,11 +58,11 @@ function buildLetterTemplate(stance: LetterStance, senderName: string, district:
   const locationLine = district.trim() || 'San Jose, CA';
 
   if (stance === 'against') {
-    return `Dear Representative / Councilmember,
+    return `Dear Representative or Councilmember,
 
 I am writing as a resident of ${locationLine} following the San Jose City Council's December 8 vote lifting the temporary data center moratorium.
 
-Although Council adopted uniform development standards, allowing over 10 queued AI data center projects to advance without a cumulative environmental and grid impact study puts neighborhoods at risk. I urge you to support strict enforcement, lower low-frequency noise limits, full cumulative health and grid reviews before individual permits are approved, and protection against rising household utility bills.
+Although Council adopted uniform development standards, approving roughly 12 queued AI data center projects through case by case permits without a cumulative environmental and grid impact study puts neighborhoods at risk. I urge you to require cumulative impact studies for AI related proposals and strictly enforce all rules through transparent public enforcement so utility bills, air quality, and low frequency noise are protected.
 
 Sincerely,
 ${nameLine}
@@ -71,22 +70,22 @@ ${locationLine}`;
   }
 
   if (stance === 'for') {
-    return `Dear Representative / Councilmember,
+    return `Dear Representative or Councilmember,
 
 I am writing as a resident of ${locationLine} regarding San Jose's December 8 adoption of Uniform Development Standards for data centers.
 
-San Jose has long benefited from leading technological innovation, skilled union construction jobs, and commercial tax revenue. I support moving forward with projects under the newly adopted rules—requiring 100% renewable electricity, 100% recycled or low-water cooling, and prevailing-wage labor—while ensuring regional grid upgrades keep household rates fair.
+San Jose has long benefited from leading technological innovation, skilled union construction jobs, and commercial tax revenue. I support moving forward with projects under the newly adopted rules requiring 100% renewable electricity, 100% recycled or low water cooling, and prevailing wage labor while ensuring regional grid upgrades keep household rates fair.
 
 Sincerely,
 ${nameLine}
 ${locationLine}`;
   }
 
-  return `Dear Representative / Councilmember,
+  return `Dear Representative or Councilmember,
 
 I am writing as a resident of ${locationLine} following the San Jose City Council's December 8 vote on Data Center Uniform Development Standards.
 
-Now that the temporary pause has ended and roughly a dozen queued projects can advance, strict enforcement is critical. I urge you to closely monitor developer compliance with the 100% renewable electricity, potable-water ban, 55 dB noise, diesel backup, 1,500-foot notice, and $50,101/MW Energy Reliability Fee requirements so neighborhood health and utility bills are protected.
+Now that the temporary pause has ended and roughly a dozen queued projects can advance, strict public enforcement is critical. I urge you to closely monitor developer compliance with the 100% renewable electricity, potable water ban, 55 dB noise, 25 hours per year backup generator testing cap, 1,500 foot notice, and $50,101 per MW Energy Reliability Fee requirements so neighborhood health and utility bills are protected.
 
 Sincerely,
 ${nameLine}
@@ -123,7 +122,7 @@ export default function CivicEngagementSection({
             <p className="text-xs font-medium tracking-wider text-[#FF6B1A]">
               05. Civic Engagement{' '}
               <span aria-hidden="true" className="mx-2 text-slate-600">/</span>{' '}
-              <span className="text-[#38BDF8]">Post–Dec 8 Oversight &amp; Advocacy</span>
+              <span className="text-[#38BDF8]">Oversight After Dec 8 and Advocacy</span>
             </p>
             <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
               THE FUTURE OF SAN JOSE IS A PUBLIC DECISION.
@@ -157,7 +156,7 @@ export default function CivicEngagementSection({
           </div>
         </div>
 
-        {/* Sub-view 1: Contact Reps, Know2Protect/Campaigns & Public Hearings */}
+        {/* Subview 1: Contact Reps, Energy Oversight and Public Hearings */}
         {activeTab === 'outreach' && (
           <div key="outreach" className="animate-page-enter mt-10 space-y-10">
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -184,7 +183,7 @@ export default function CivicEngagementSection({
                     rel="noopener noreferrer"
                     className="flex items-center justify-between rounded-md bg-[#FF6B1A] px-4 py-2.5 text-xs font-bold text-[#080A0F] transition-colors hover:bg-[#FACC15]"
                   >
-                    <span>Senator Site — Send a Letter (CA)</span>
+                    <span>Senator Site: Send a Letter (CA)</span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </a>
                   <a
@@ -206,31 +205,32 @@ export default function CivicEngagementSection({
                     <Megaphone className="h-5 w-5 text-[#38BDF8]" aria-hidden="true" />
                   </div>
                   <h2 className="mt-4 font-display text-xl font-bold text-white">
-                    PARTICIPATE IN ADVOCACY CAMPAIGNS
+                    TRACK ENERGY AND AGENCY FILINGS
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                    Explore public awareness campaigns and organizing efforts—from youth digital
-                    safety initiatives to San Jose coalitions like <em>People Over Data Centers</em>.
+                    Follow how San José Clean Energy and state agencies like the California Energy
+                    Commission oversee 100% renewable sourcing, grid upgrades, and large project
+                    licensing.
                   </p>
                 </div>
 
                 <div className="mt-6 space-y-2.5 border-t border-slate-800 pt-5">
                   <a
-                    href="https://www.google.com/search?q=Know2Protect"
+                    href="https://sanjosecleanenergy.org/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-between rounded-md border border-[#38BDF8]/50 bg-[#0D111A] px-4 py-2.5 text-xs font-semibold text-[#38BDF8] transition-colors hover:bg-[#38BDF8] hover:text-[#080A0F]"
                   >
-                    <span>Quick Google search: &ldquo;Know2Protect&rdquo;</span>
-                    <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>San José Clean Energy (Official)</span>
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </a>
                   <a
-                    href="https://www.dhs.gov/know2protect"
+                    href="https://www.energy.ca.gov/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-between rounded-md border border-slate-800 bg-[#080A0F] px-4 py-2.5 text-xs font-medium text-slate-300 transition-colors hover:border-slate-700 hover:text-white"
                   >
-                    <span>Official Know2Protect Campaign (DHS)</span>
+                    <span>California Energy Commission (CEC)</span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </a>
                 </div>
@@ -243,11 +243,12 @@ export default function CivicEngagementSection({
                     <CalendarDays className="h-5 w-5 text-[#FF6B1A]" aria-hidden="true" />
                   </div>
                   <h2 className="mt-4 font-display text-xl font-bold text-white">
-                    ATTEND PUBLIC HEARINGS / TOWN HALLS
+                    ATTEND PUBLIC HEARINGS AND TOWN HALLS
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                    Now that ~12 queued projects are advancing project-by-project, residents within
-                    1,500 feet can monitor planning hearings and speak at City Hall (200 E. Santa Clara St.).
+                    Now that roughly 12 queued projects are advancing project by project, residents
+                    within 1,500 feet can monitor planning hearings and speak at City Hall (200 E.
+                    Santa Clara St.).
                   </p>
                 </div>
 
@@ -258,7 +259,7 @@ export default function CivicEngagementSection({
                     rel="noopener noreferrer"
                     className="flex items-center justify-between rounded-md border border-slate-700 bg-[#0D111A] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-[#FF6B1A] hover:text-[#FACC15]"
                   >
-                    <span>City Council Agendas &amp; Hearings</span>
+                    <span>City Council Agendas and Hearings</span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </a>
                   <a
@@ -277,7 +278,7 @@ export default function CivicEngagementSection({
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="lg:col-span-7 rounded-lg border border-slate-800 bg-[#0D111A] p-6">
                 <h2 className="font-display text-lg font-bold text-white">
-                  Official Representative &amp; Council Directory
+                  Official Representative and Council Directory
                 </h2>
                 <ul className="mt-4 divide-y divide-slate-800">
                   {REPRESENTATIVE_LINKS.map((item) => (
@@ -313,7 +314,7 @@ export default function CivicEngagementSection({
                 {!cityHallErr ? (
                   <img
                     src="./src/assets/real/sj_city_hall.jpg"
-                    alt="Real-life exterior photograph of San Jose City Hall rotunda"
+                    alt="Actual exterior photograph of San Jose City Hall rotunda"
                     referrerPolicy="no-referrer"
                     onError={() => setCityHallErr(true)}
                     className="h-56 w-full object-cover"
@@ -327,7 +328,7 @@ export default function CivicEngagementSection({
                   <p className="text-xs leading-relaxed text-slate-300">
                     Public comments at San Jose City Hall allow residents to oversee permit
                     reviews, grid upgrades, and enforcement of the December 8 standards directly
-                    (HarshLight / CC BY 2.0).
+                    (HarshLight, CC BY 2.0).
                   </p>
                   <button
                     type="button"
@@ -340,7 +341,7 @@ export default function CivicEngagementSection({
               </div>
             </div>
 
-            {/* Strong Closing Civic Call to Action */}
+            {/* Closing Civic Call to Action */}
             <div className="rounded-lg border border-[#FF6B1A]/50 bg-gradient-to-r from-[#131823] via-[#0D111A] to-[#131823] p-6 sm:p-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-2xl">
                 <p className="font-mono text-xs font-bold tracking-wider text-[#FACC15]">
@@ -351,8 +352,8 @@ export default function CivicEngagementSection({
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">
                   Check which Council District you live in, track individual project permits under
-                  the new 1,500-foot notice rule, and send a direct letter holding officials
-                  accountable for clean energy, noise, water, and utility-rate safeguards.
+                  the new 1,500 foot notice rule, and send a direct letter holding officials
+                  accountable for clean energy, noise, water, and utility bill safeguards.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3 shrink-0">
@@ -378,7 +379,7 @@ export default function CivicEngagementSection({
           </div>
         )}
 
-        {/* Sub-view 2: AGAINST OR FOR? TAKE ACTION NOW! Letter Builder */}
+        {/* Subview 2: AGAINST OR FOR? TAKE ACTION NOW! Letter Builder */}
         {activeTab === 'letter' && (
           <div key="letter" className="animate-page-enter mt-10 max-w-3xl">
             <div className="rounded-lg border border-[#FF6B1A]/45 bg-[#131823] p-6 sm:p-8">
@@ -404,7 +405,7 @@ export default function CivicEngagementSection({
                       : 'border border-slate-700 bg-[#0D111A] text-slate-300 hover:border-slate-600'
                   }`}
                 >
-                  Against / Demand Stricter Pause
+                  Demand Cumulative Studies
                 </button>
                 <button
                   type="button"
@@ -449,7 +450,7 @@ export default function CivicEngagementSection({
                     htmlFor="letter-district"
                     className="block text-xs font-medium text-slate-300"
                   >
-                    City / Neighborhood / District
+                    City, Neighborhood, or District
                   </label>
                   <input
                     id="letter-district"
