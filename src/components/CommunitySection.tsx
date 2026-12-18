@@ -20,7 +20,7 @@ interface CommunitySectionProps {
 }
 
 const TABS = [
-  {id: 'perspectives', label: 'Residents, Officials and Business'},
+  {id: 'perspectives', label: 'Four Main Groups'},
   {id: 'student-take', label: 'My Personal Opinion'},
 ];
 
@@ -28,22 +28,17 @@ export default function CommunitySection({activeTab, onTabChange}: CommunitySect
   const [alvisoImgErr, setAlvisoImgErr] = useState(false);
 
   return (
-    <section
-      id="community"
-      className="animate-page-enter bg-[#FBEEC2] py-12 sm:py-16"
-    >
+    <section id="community" className="animate-page-enter bg-[#FBEEC2] py-12 sm:py-16">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 border-b-2 border-[#C1B398] pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="text-xs font-bold tracking-wider text-[#605951]">
-              <span className="border-b-2 border-[#61A6AB] pb-0.5">
-                03. Competing Civic Perspectives
-              </span>
+              <span className="border-b-2 border-[#61A6AB] pb-0.5">03. Community</span>
               <span aria-hidden="true" className="mx-2">·</span>
-              <span>Residents, Advocates, Officials and Business</span>
+              <span>Residents, Groups, Officials, and Business</span>
             </p>
             <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#605951] sm:text-4xl lg:text-5xl">
-              THE COMMUNITY SPEAKS
+              What People in San Jose Say
             </h1>
           </div>
 
@@ -74,16 +69,15 @@ export default function CommunitySection({activeTab, onTabChange}: CommunitySect
           </div>
         </div>
 
-        {/* Subview 1: Residents, Advocates, Officials and Businesses */}
+        {/* Subview 1: Four Main Groups */}
         {activeTab === 'perspectives' && (
           <div key="perspectives" className="animate-page-enter mt-10 space-y-8">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7">
                 <p className="text-base leading-relaxed text-[#605951]">
-                  The debate in San Jose is not simply technology versus the environment. Residents,
-                  environmental organizations, city officials, and business leaders weigh competing
-                  priorities over utility bills, grid reliability, public health, and economic
-                  opportunity.
+                  This argument is not just tech versus the environment. Regular families, climate
+                  groups, city leaders, union workers, and companies all care about different things:
+                  electric bills, jobs, clean air, and city tax money.
                 </p>
               </div>
               <div className="lg:col-span-5">
@@ -91,7 +85,7 @@ export default function CommunitySection({activeTab, onTabChange}: CommunitySect
                   {!alvisoImgErr ? (
                     <img
                       src="./src/assets/real/alviso_sj.jpg"
-                      alt="Actual photograph of Alviso baylands and trail in North San Jose, California"
+                      alt="Alviso baylands and trail in North San Jose, California"
                       referrerPolicy="no-referrer"
                       onError={() => setAlvisoImgErr(true)}
                       className="h-48 w-full object-cover"
@@ -114,26 +108,24 @@ export default function CommunitySection({activeTab, onTabChange}: CommunitySect
                   <ShieldAlert className="h-5 w-5 text-[#605951]" aria-hidden="true" />
                   <div>
                     <h2 className="font-display text-xl font-bold text-[#605951]">
-                      Residents&rsquo; and Environmental Groups&rsquo; Concerns
+                      What Residents and Climate Groups Worry About
                     </h2>
-                    <p className="text-xs text-[#605951]">
-                      Community Coalitions · Alviso and North San Jose
-                    </p>
+                    <p className="text-xs text-[#605951]">Alviso and North San Jose</p>
                   </div>
                 </div>
                 <ul className="mt-5 space-y-3.5 text-sm leading-relaxed text-[#605951]">
                   <li>
-                    <strong>Grid Strain and Utility Bills:</strong> Worries that expanding
-                    substations for AI campuses could raise household electricity costs.
+                    <strong>Electric Bills:</strong> Bigger substations cost money, and neighbors
+                    fear households will end up paying more.
                   </li>
                   <li>
-                    <strong>Cumulative Impacts:</strong> <em>People Over Data Centers</em>,{' '}
+                    <strong>Combined Impact:</strong> <em>People Over Data Centers</em>,{' '}
                     <em>Silicon Valley Youth Climate Action</em>, and <em>Mothers Out Front</em>{' '}
-                    warn individual reviews hide combined impacts.
+                    say checking sites one by one hides the total strain.
                   </li>
                   <li>
-                    <strong>Air, Noise and Outreach:</strong> Concerns over diesel backup emissions,
-                    continuous low frequency noise, and early neighborhood notice.
+                    <strong>Air and Noise:</strong> People want limits on diesel generator fumes,
+                    constant fan hum, and late notice before votes happen.
                   </li>
                 </ul>
               </div>
@@ -143,25 +135,23 @@ export default function CommunitySection({activeTab, onTabChange}: CommunitySect
                   <TrendingUp className="h-5 w-5 text-[#605951]" aria-hidden="true" />
                   <div>
                     <h2 className="font-display text-xl font-bold text-[#605951]">
-                      City Officials&rsquo; and Business Perspectives
+                      What City Leaders and Businesses Say
                     </h2>
-                    <p className="text-xs text-[#605951]">
-                      Digital Infrastructure · Local Revenue · Skilled Trades
-                    </p>
+                    <p className="text-xs text-[#605951]">Jobs, Tax Money, and Clear Rules</p>
                   </div>
                 </div>
                 <ul className="mt-5 space-y-3.5 text-sm leading-relaxed text-[#605951]">
                   <li>
-                    <strong>AI and Tech Leadership:</strong> Supports Silicon Valley research,
-                    cloud capacity, and major regional employers.
+                    <strong>Keeping Tech in San Jose:</strong> Supporters want AI computing and
+                    major employers to stay in the city.
                   </li>
                   <li>
-                    <strong>Union Construction Jobs:</strong> Strong union turnout backed the Dec 8
-                    rules for requiring prevailing wages and local hire.
+                    <strong>Union Jobs:</strong> Construction unions backed the Dec 8 vote because
+                    the rules require prevailing wages and local hiring.
                   </li>
                   <li>
-                    <strong>Adopted Standards and Fees:</strong> Council majority (10 to 1) enacted
-                    renewable power, water, and $50,101 per MW fee rules.
+                    <strong>Tougher Guardrails:</strong> Ten councilmembers said 100% clean power,
+                    zero drinking water cooling, and $50,101 per MW fees do enough.
                   </li>
                 </ul>
               </div>
@@ -171,11 +161,11 @@ export default function CommunitySection({activeTab, onTabChange}: CommunitySect
               <div className="flex flex-col gap-3 border-b border-[#C1B398] pb-5 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <h2 className="font-display text-xl font-bold text-[#605951] sm:text-2xl">
-                    All 4 Stakeholder Perspectives in Public Record
+                    All Four Groups Side by Side
                   </h2>
                   <p className="mt-1 text-xs text-[#605951]">
-                    Qualitative summary grounded in public meetings and local news, with zero
-                    fabricated quotes or survey numbers.
+                    Here is what each group argued at City Hall, taken from meeting records and
+                    local news.
                   </p>
                 </div>
                 <button
@@ -201,16 +191,14 @@ export default function CommunitySection({activeTab, onTabChange}: CommunitySect
                         {perspective.group}
                       </h3>
                       <p className="mt-2 rounded border border-[#C1B398] bg-[#DEEBE5] px-3 py-1.5 text-xs text-[#605951]">
-                        <strong>Primary Focus:</strong> {perspective.corePriority}
+                        <strong>Main Goal:</strong> {perspective.corePriority}
                       </p>
                       <p className="mt-3 text-sm leading-relaxed text-[#605951]">
                         {perspective.summary}
                       </p>
 
                       <div className="mt-4 border-t border-[#C1B398] pt-3">
-                        <p className="text-xs font-bold tracking-wider text-[#605951]">
-                          KEY POSITIONS RAISED IN PUBLIC RECORD
-                        </p>
+                        <p className="text-xs font-bold text-[#605951]">Main Points</p>
                         <ul className="mt-2.5 space-y-2">
                           {perspective.keyPoints.map((point) => (
                             <li
@@ -246,25 +234,24 @@ export default function CommunitySection({activeTab, onTabChange}: CommunitySect
           </div>
         )}
 
-        {/* Subview 2: My Personal Opinion, Why I Chose This Topic, Both Sides & Local Gov Takeaways */}
+        {/* Subview 2: My Personal Opinion */}
         {activeTab === 'student-take' && (
           <div key="student-take" className="animate-page-enter mt-10 space-y-10">
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               <article className="rounded-xl border border-[#C1B398] bg-[#DEEBE5] p-6 sm:p-7 space-y-3">
-                <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-[#605951]">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#605951]">
                   <BookOpen className="h-4 w-4" aria-hidden="true" />
                   <span className="border-b-2 border-[#61A6AB] pb-0.5">
-                    1. WHY I CHOSE THIS TOPIC
+                    1. Why I Chose This Topic
                   </span>
                 </div>
                 <h2 className="font-display text-xl font-bold text-[#605951] sm:text-2xl">
-                  Connecting Everyday AI Use to Local Decisions
+                  From My Phone Screen to San Jose City Hall
                 </h2>
                 <p className="text-sm leading-relaxed text-[#605951]">
-                  As a student in Silicon Valley, I use AI tools every day, yet the physical
-                  infrastructure behind them is easy to overlook. When San Jose debated roughly 12
-                  data center proposals in late 2026, including a reported 250 MW Google project in
-                  Alviso{' '}
+                  I use AI tools every day, and it is easy to forget they run on real buildings
+                  using huge amounts of power. When San Jose argued over roughly 12 data center
+                  plans in late 2026, including a reported 250 MW Google site in Alviso{' '}
                   <a
                     href="https://sanjosespotlight.com/san-jose-enacts-temporary-data-center-moratorium/"
                     target="_blank"
@@ -273,31 +260,29 @@ export default function CommunitySection({activeTab, onTabChange}: CommunitySect
                   >
                     [San José Spotlight]
                   </a>
-                  , I chose this topic because it lets me see AP Government concepts in real life:
-                  competing <strong>interest groups and factions</strong>, the making of{' '}
-                  <strong>public policy</strong>, and how different{' '}
-                  <strong>branches of government</strong> share local authority.
+                  , it made AP Government feel real. I could watch{' '}
+                  <strong>interest groups and factions</strong>, <strong>public policy</strong>, and{' '}
+                  <strong>branches of government</strong> play out in my own city.
                 </p>
               </article>
 
               <article className="rounded-xl border-2 border-[#61A6AB] bg-[#ACCEC0] p-6 sm:p-7 space-y-4">
-                <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-[#605951]">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#605951]">
                   <PenLine className="h-4 w-4" aria-hidden="true" />
                   <span className="border-b-2 border-[#605951] pb-0.5">
-                    2. MY PERSONAL OPINION (CIVIC VIEWPOINT, NOT ESTABLISHED FACT)
+                    2. My Personal Opinion (My Viewpoint, Not Established Fact)
                   </span>
                 </div>
                 <h2 className="font-display text-xl font-bold text-[#605951] sm:text-2xl">
-                  My Personal Opinion: Cumulative Studies and Strict Public Enforcement
+                  My Personal Opinion: Check Combined Impacts and Enforce the Rules
                 </h2>
                 <div className="rounded-lg border border-[#C1B398] bg-[#FBEEC2] p-4 space-y-3 text-sm leading-relaxed text-[#605951]">
                   <p>
-                    In this project, <strong>AI related proposals or projects</strong> means large
-                    commercial data centers and high energy research campuses requesting 10 megawatts
-                    or more of continuous electricity to train and run AI computing systems. While
-                    San Jose&rsquo;s December 8 ordinance requiring 100% renewable electricity,
-                    banning drinking water cooling, and adding energy reliability fees is a step
-                    forward{' '}
+                    Here, <strong>AI related proposals or projects</strong> means large commercial
+                    data centers and research campuses asking for 10 megawatts or more of continuous
+                    power to run AI computing. San Jose’s December 8 ordinance requiring 100%
+                    renewable power, banning drinking water cooling, and charging reliability fees
+                    helps{' '}
                     <a
                       href="https://www.kqed.org/news/12113263/san-jose-approves-data-center-standards-bucking-moratorium-trend"
                       target="_blank"
@@ -306,45 +291,44 @@ export default function CommunitySection({activeTab, onTabChange}: CommunitySect
                     >
                       [KQED]
                     </a>
-                    , I believe <strong>case by case permits alone are not enough</strong>.
+                    . Still, <strong>case by case permits alone are not enough</strong>.
                   </p>
                   <p>
-                    My personal opinion is that{' '}
+                    In my view,{' '}
                     <strong>
                       local government should require cumulative impact studies for AI related
                       proposals or projects and enforce the rules strictly through public
                       enforcement
                     </strong>
-                    . When roughly a dozen projects seek power from the same grid, approving sites
-                    one by one misses how combined demand can affect household electricity bills,
-                    water supplies, backup diesel emissions, and low frequency noise. Strong rules
-                    only protect residents if city inspectors and public audits enforce them openly.
+                    . When about a dozen sites tap into the same grid, checking them one at a time
+                    misses how their power use, electric rate pressure, diesel exhaust, and fan noise
+                    add up. Good rules only work if city inspectors actually check sites and share
+                    the results with the public.
                   </p>
                 </div>
               </article>
             </div>
 
-            {/* 3. Arguments From Both Supporters and Opponents */}
+            {/* 3. Both Sides */}
             <div className="rounded-xl border border-[#C1B398] bg-[#DEEBE5] p-6 sm:p-8 space-y-5">
               <div>
-                <p className="text-xs font-bold tracking-wider text-[#605951] border-b-2 border-[#61A6AB] pb-0.5 inline-block">
-                  3. BOTH SIDES OF THE DEBATE
+                <p className="text-xs font-bold text-[#605951] border-b-2 border-[#61A6AB] pb-0.5 inline-block">
+                  3. Both Sides
                 </p>
                 <h2 className="mt-2 font-display text-xl font-bold text-[#605951] sm:text-2xl">
-                  Arguments From Supporters vs. Opponents of Data Center Development
+                  Supporters vs. Critics of Data Center Growth
                 </h2>
               </div>
 
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 <div className="rounded-lg border border-[#C1B398] border-l-4 border-l-[#61A6AB] bg-[#FBEEC2] p-5 space-y-3">
                   <p className="font-mono text-xs font-bold text-[#605951]">
-                    SUPPORTERS (MAYOR, 10 MEMBER MAJORITY, DEVELOPERS AND UNIONS)
+                    Supporters (Mayor, 10 Councilmembers, Builders, and Unions)
                   </p>
                   <ul className="space-y-2.5 text-xs leading-relaxed text-[#605951]">
                     <li>
-                      • <strong>Economic and Tax Revenue:</strong> Keeping projects in San Jose
-                      brings property taxes, $5.20 per sq. ft. linkage fees, and $50,101 per MW grid
-                      fees instead of losing them to other cities{' '}
+                      • <strong>Taxes and Fees:</strong> Keeping sites in San Jose brings property
+                      taxes, $5.20 per sq. ft. housing fees, and $50,101 per MW grid fees{' '}
                       <a
                         href="https://www.kqed.org/news/12113263/san-jose-approves-data-center-standards-bucking-moratorium-trend"
                         target="_blank"
@@ -356,8 +340,8 @@ export default function CommunitySection({activeTab, onTabChange}: CommunitySect
                       .
                     </li>
                     <li>
-                      • <strong>Union Construction Jobs:</strong> Adopted standards mandate
-                      prevailing wages, local hiring, and skilled workforce rules{' '}
+                      • <strong>Union Jobs:</strong> The new rules require prevailing wages, local
+                      hiring, and apprenticeships{' '}
                       <a
                         href="https://thesantaclara.org/city-of-san-jose-passes-new-datacenter-regulations/"
                         target="_blank"
@@ -369,22 +353,20 @@ export default function CommunitySection({activeTab, onTabChange}: CommunitySect
                       .
                     </li>
                     <li>
-                      • <strong>Strict Guardrails Already Passed:</strong> 100% renewable power and
-                      zero potable water cooling address environmental concerns without halting
-                      growth.
+                      • <strong>Rules Already Passed:</strong> 100% clean power and a drinking water
+                      ban address environmental worries without stopping growth.
                     </li>
                   </ul>
                 </div>
 
                 <div className="rounded-lg border border-[#C1B398] border-l-4 border-l-[#605951] bg-[#FBEEC2] p-5 space-y-3">
                   <p className="font-mono text-xs font-bold text-[#605951]">
-                    OPPONENTS AND CRITICS (RESIDENTS, CLIMATE GROUPS AND CM CAMPOS)
+                    Critics (Residents, Climate Groups, and CM Campos)
                   </p>
                   <ul className="space-y-2.5 text-xs leading-relaxed text-[#605951]">
                     <li>
-                      • <strong>Cumulative Grid and Rate Risk:</strong> Adding hundreds of megawatts
-                      of 24/7 demand could strain infrastructure and raise residents&rsquo;
-                      electricity bills{' '}
+                      • <strong>Higher Electric Bills:</strong> Adding hundreds of megawatts of 24/7
+                      demand could strain the grid and push up home bills{' '}
                       <a
                         href="https://thesantaclara.org/san-jose-residents-say-no-to-datacenters/"
                         target="_blank"
@@ -396,9 +378,8 @@ export default function CommunitySection({activeTab, onTabChange}: CommunitySect
                       .
                     </li>
                     <li>
-                      • <strong>Noise and Diesel Emissions:</strong> Residents near Alviso warn 55
-                      dB limits miss low frequency hum and worry about backup diesel generator fleets
-                      near homes{' '}
+                      • <strong>Noise and Diesel Exhaust:</strong> Alviso residents say 55 dB rules
+                      still miss deep rumble noise and worry about diesel generator fleets{' '}
                       <a
                         href="https://sanjosespotlight.com/san-jose-adopts-development-standards-for-data-centers/"
                         target="_blank"
@@ -410,8 +391,8 @@ export default function CommunitySection({activeTab, onTabChange}: CommunitySect
                       .
                     </li>
                     <li>
-                      • <strong>Wanted More Study Time:</strong> Advocates and Councilmember Campos
-                      pushed for a 45 day moratorium extension before reopening the pipeline{' '}
+                      • <strong>Wanted More Time:</strong> Advocates and Councilmember Campos pushed
+                      for 45 more days to study total impacts first{' '}
                       <a
                         href="https://www.kqed.org/news/12113263/san-jose-approves-data-center-standards-bucking-moratorium-trend"
                         target="_blank"
@@ -429,19 +410,18 @@ export default function CommunitySection({activeTab, onTabChange}: CommunitySect
 
             {/* 4. What I Learned About Local Government */}
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-[#605951]">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#605951]">
                 <BookOpen className="h-4 w-4" aria-hidden="true" />
                 <span className="border-b-2 border-[#61A6AB] pb-0.5">
-                  4. WHAT I LEARNED ABOUT LOCAL GOVERNMENT
+                  4. What I Learned About Local Government
                 </span>
               </div>
               <h2 className="mt-2 font-display text-2xl font-bold text-[#605951] sm:text-3xl">
-                AP Government Takeaways From Watching San Jose City Hall
+                Three AP Gov Lessons From City Hall
               </h2>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#605951]">
-                Following San Jose&rsquo;s November 17 freeze and December 8 vote of 10 to 1 showed
-                me how interest groups and factions, branches of government, and public policy work
-                together at the local level.
+                Following the Nov 17 freeze and the Dec 8 vote showed me how interest groups and
+                factions, branches of government, and public policy really work close to home.
               </p>
 
               <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -469,18 +449,16 @@ export default function CommunitySection({activeTab, onTabChange}: CommunitySect
             </div>
 
             <div className="border-t border-[#C1B398] pt-10">
-              <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-[#605951]">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#605951]">
                 <Users className="h-4 w-4" aria-hidden="true" />
-                <span className="border-b-2 border-[#61A6AB] pb-0.5">
-                  WHO THIS IMPACTS · AUDIENCES AFFECTED BY AI EXPANSION
-                </span>
+                <span className="border-b-2 border-[#61A6AB] pb-0.5">Who Feels the Impact</span>
               </div>
               <h2 className="mt-2 font-display text-2xl font-bold text-[#605951] sm:text-3xl">
-                Why Every AI Prompt Connects Back to San Jose
+                Four Groups Affected in San Jose
               </h2>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#605951]">
-                Data center expansion is not only an engineering topic; it directly touches four
-                major groups across Silicon Valley.
+                Data centers affect more than tech companies. Here is what each group has riding on
+                these rules.
               </p>
 
               <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -491,7 +469,7 @@ export default function CommunitySection({activeTab, onTabChange}: CommunitySect
                   >
                     <h3 className="font-display text-lg font-bold text-[#605951]">{aud.group}</h3>
                     <p className="mt-2 text-xs font-bold text-[#605951] underline decoration-[#61A6AB] decoration-2 underline-offset-4">
-                      What&rsquo;s at stake: {aud.whyTheyCare}
+                      At stake: {aud.whyTheyCare}
                     </p>
                     <p className="mt-3 text-sm leading-relaxed text-[#605951]">{aud.hookMessage}</p>
                   </div>

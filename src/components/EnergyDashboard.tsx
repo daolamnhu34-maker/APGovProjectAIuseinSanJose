@@ -32,28 +32,27 @@ export default function EnergyDashboard() {
         <div className="rounded-lg border border-[#C1B398] bg-[#FBEEC2] p-6 space-y-4">
           <div className="flex items-center justify-between">
             <span className="font-mono text-xs font-bold text-[#605951] border-b-2 border-[#61A6AB] pb-0.5">
-              PLAIN LANGUAGE GUIDE
+              Quick Guide
             </span>
             <Zap className="h-4 w-4 text-[#605951]" aria-hidden="true" />
           </div>
 
-          <h3 className="font-display text-2xl font-bold text-[#605951]">
+          <h2 className="font-display text-2xl font-bold text-[#605951]">
             What Is a Megawatt (MW)?
-          </h3>
+          </h2>
 
           <p className="text-sm leading-relaxed text-[#605951]">
-            A <strong>megawatt (MW)</strong> equals{' '}
+            One <strong>megawatt (MW)</strong> is{' '}
             <span className="font-mono font-bold tabular-nums underline decoration-[#61A6AB] decoration-2 underline-offset-4">
               1,000 kilowatts
             </span>
-            , measuring how much electricity is flowing at a single instant.
+            . It measures how much electricity flows at one moment.
           </p>
 
           <p className="text-sm leading-relaxed text-[#605951]">
-            A single large project like the{' '}
-            <span className="font-mono font-bold tabular-nums">250 MW</span> Disk Drive proposal
-            requests roughly as much instantaneous power as{' '}
-            <strong className="tabular-nums">250,000 households</strong>{' '}
+            A single project like the <span className="font-mono font-bold tabular-nums">250 MW</span>{' '}
+            Disk Drive proposal asks for about as much power at once as{' '}
+            <strong className="tabular-nums">250,000 homes</strong>{' '}
             <a
               href="https://sanjosespotlight.com/san-jose-enacts-temporary-data-center-moratorium/"
               target="_blank"
@@ -67,13 +66,14 @@ export default function EnergyDashboard() {
 
           <div className="rounded-md border border-[#C1B398] bg-[#DEEBE5] p-4 space-y-2">
             <p className="font-mono text-[11px] font-bold text-[#605951]">
-              HOW THAT COMPARES TO ALL OF SAN JOSE
+              Compare That to the Whole City
             </p>
             <p className="text-xs leading-relaxed text-[#605951]">
-              Typical peak electricity demand for the <strong>entire City of San Jose</strong> is{' '}
+              All of San Jose usually peaks around{' '}
               <span className="font-mono font-bold tabular-nums">1,000 to 1,200 MW</span>. PG&amp;E
-              plans for expanding San Jose and South Bay data center transmission capacity reach up
-              to <span className="font-mono font-bold tabular-nums">2,000 MW</span>.
+              has talked about adding up to{' '}
+              <span className="font-mono font-bold tabular-nums">2,000 MW</span> in the South Bay
+              just to feed data center growth.
             </p>
             <a
               href="https://thesantaclara.org/san-jose-residents-say-no-to-datacenters/"
@@ -91,64 +91,61 @@ export default function EnergyDashboard() {
         <div className="rounded-lg border border-[#C1B398] bg-[#FBEEC2] p-6 space-y-4">
           <div className="flex items-center justify-between">
             <span className="font-mono text-xs font-bold text-[#605951] border-b-2 border-[#61A6AB] pb-0.5">
-              KEY GRID CONCEPTS
+              Three Terms to Know
             </span>
             <Info className="h-4 w-4 text-[#605951]" aria-hidden="true" />
           </div>
 
-          <h3 className="font-display text-2xl font-bold text-[#605951]">
-            Power Capacity vs. Actual Consumption
-          </h3>
+          <h2 className="font-display text-2xl font-bold text-[#605951]">
+            Max Capacity vs. Real Power Use
+          </h2>
 
           <div className="space-y-3">
             <div className="rounded-md border border-[#C1B398] bg-[#DEEBE5] p-3.5">
               <p className="font-mono text-xs font-bold text-[#605951]">
-                1. Power Capacity (Maximum Rating in MW)
+                1. Max Site Capacity (MW)
               </p>
               <p className="mt-1 text-xs leading-relaxed text-[#605951]">
-                The maximum electrical ceiling a facility&rsquo;s substation and cooling gear are
-                built to handle, such as Microsoft Alviso&rsquo;s <strong>99 MW</strong> maximum
-                electrical capacity filing.
+                The top amount of power a building’s substation and cooling gear can handle, like
+                Microsoft Alviso’s <strong>99 MW</strong> ceiling.
               </p>
             </div>
 
             <div className="rounded-md border border-[#C1B398] bg-[#DEEBE5] p-3.5">
               <p className="font-mono text-xs font-bold text-[#605951]">
-                2. Critical IT Load (Server Racks in MW)
+                2. Server Load (MW)
               </p>
               <p className="mt-1 text-xs leading-relaxed text-[#605951]">
-                Power going strictly to computers and servers before cooling equipment. Microsoft
-                Alviso plans an initial <strong>48 MW</strong> of critical capacity and an estimated
-                operational load near 77 MW.
+                The power that goes straight to computer racks before cooling. Microsoft Alviso
+                plans <strong>48 MW</strong> for servers at first and around 77 MW in normal use.
               </p>
             </div>
 
             <div className="rounded-md border border-[#C1B398] bg-[#DEEBE5] p-3.5">
               <p className="font-mono text-xs font-bold text-[#605951]">
-                3. Actual Electricity Consumption (Over Time in MWh)
+                3. Total Power Over Time (MWh)
               </p>
               <p className="mt-1 text-xs leading-relaxed text-[#605951]">
-                How much total energy is used over hours and months. Unlike homes that peak in late
-                afternoon, AI data centers pull steady baseload electricity 24/7.
+                Total electricity used across hours and months. Homes spike in the evening, while AI
+                data centers pull steady power 24/7.
               </p>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Row 2: Simple Megawatt Comparison Cards */}
+      {/* Row 2: Megawatt Comparison Cards */}
       <div className="rounded-lg border border-[#C1B398] bg-[#FBEEC2] p-6 sm:p-7 space-y-6">
         <div className="flex flex-col gap-4 border-b border-[#C1B398] pb-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-xs font-bold text-[#605951] border-b-2 border-[#61A6AB] pb-0.5 inline-block">
-              VERIFIED SCALE COMPARISON (OUT OF 2,000 MW)
+              Scale Comparison (Out of 2,000 MW)
             </p>
-            <h3 className="mt-2 font-display text-2xl font-bold text-[#605951]">
-              Proposed Facilities Compared to San Jose&rsquo;s Entire Grid
-            </h3>
+            <h2 className="mt-2 font-display text-2xl font-bold text-[#605951]">
+              How Individual Sites Compare to San Jose’s Whole Grid
+            </h2>
             <p className="mt-1 text-sm text-[#605951]">
-              Each card shows the verified megawatt figure, a simple size bar, explanation, and
-              source link.
+              Each card shows a reported number, a size bar, what it means, and the source.
             </p>
           </div>
 
@@ -156,8 +153,8 @@ export default function EnergyDashboard() {
             {(
               [
                 {id: 'all', label: 'All (6)'},
-                {id: 'projects', label: 'Projects and Threshold'},
-                {id: 'grid', label: 'City and Utility Grid'},
+                {id: 'projects', label: 'Projects and Cutoff'},
+                {id: 'grid', label: 'City and Grid Plans'},
               ] as {id: BenchmarkFilter; label: string}[]
             ).map((btn) => {
               const active = filter === btn.id;
@@ -191,7 +188,7 @@ export default function EnergyDashboard() {
               >
                 <div>
                   <div className="flex items-baseline justify-between gap-3">
-                    <span className="font-mono text-[11px] font-bold uppercase text-[#605951]">
+                    <span className="font-mono text-[11px] font-bold text-[#605951]">
                       {item.category}
                     </span>
                     <span className="font-mono text-base font-bold tabular-nums text-[#605951]">
@@ -199,9 +196,9 @@ export default function EnergyDashboard() {
                     </span>
                   </div>
 
-                  <h4 className="mt-1 font-display text-lg font-bold text-[#605951]">
+                  <h3 className="mt-1 font-display text-lg font-bold text-[#605951]">
                     {item.label}
-                  </h4>
+                  </h3>
 
                   <div
                     className="mt-3 h-3 w-full overflow-hidden rounded-sm border border-[#C1B398] bg-[#FBEEC2]"
@@ -233,9 +230,8 @@ export default function EnergyDashboard() {
         </div>
 
         <p className="text-xs leading-relaxed text-[#605951]">
-          Note: Numbers reflect documented ratings (engineered electrical capacity, critical IT load,
-          typical city peak demand, or utility planning discussions) reported in public filings and
-          local news rather than estimates.
+          These numbers come from public filings and news reports. They show capacity limits, city
+          peak use, and utility grid plans.
         </p>
       </div>
     </div>

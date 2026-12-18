@@ -16,39 +16,36 @@ interface CivicEngagementSectionProps {
 }
 
 const TABS = [
-  {id: 'outreach', label: 'Council Resources and Oversight'},
-  {id: 'letter', label: 'Against or For? Write a Letter'},
+  {id: 'outreach', label: 'Ways to Speak Up'},
+  {id: 'letter', label: 'Write a Letter'},
 ];
 
 type LetterStance = 'against' | 'for' | 'balanced';
 
 const REPRESENTATIVE_LINKS = [
   {
-    label: 'Send a Letter to Your California U.S. Senators (Senate.gov)',
+    label: 'Email Your California U.S. Senators (Senate.gov)',
     badge: 'Federal · U.S. Senate',
-    description:
-      'Official U.S. Senate portal for California residents to select their Senator and send a direct letter or policy message.',
+    description: 'Pick your California Senator and send a direct message online.',
     url: 'https://www.senate.gov/states/CA/senators.htm',
   },
   {
-    label: 'Click here to find yours! (California Legislature Lookup)',
+    label: 'Find Your State Representatives (California Legislature)',
     badge: 'State · CA Legislature',
-    description:
-      'Enter your San Jose street address to look up your California State Senator and Assemblymember contact pages.',
+    description: 'Type your San Jose address to look up your State Senator and Assemblymember.',
     url: 'https://findyourrep.legislature.ca.gov/',
   },
   {
-    label: 'California State Senate Member Directory',
+    label: 'California State Senate Directory',
     badge: 'State · Senate.ca.gov',
-    description:
-      'Browse official California State Senate office links, Sacramento phone numbers, and district email forms.',
+    description: 'Office phone numbers and contact forms for every California State Senator.',
     url: 'https://www.senate.ca.gov/senators',
   },
   {
-    label: 'Find Your San Jose City Council District and Councilmember',
+    label: 'Find Your San Jose City Councilmember',
     badge: 'Local · City of San Jose',
     description:
-      'Locate your San Jose City Councilmember to follow permit hearings for roughly 12 queued projects after the December 8 vote.',
+      'Check which Council district you live in so you can follow upcoming project votes.',
     url: 'https://www.sanjoseca.gov/your-government/appointees/city-clerk/council-district-locator',
   },
 ];
@@ -60,9 +57,9 @@ function buildLetterTemplate(stance: LetterStance, senderName: string, district:
   if (stance === 'against') {
     return `Dear Representative or Councilmember,
 
-I am writing as a resident of ${locationLine} following the San Jose City Council's December 8 vote lifting the temporary data center moratorium.
+I live in ${locationLine}, and I am writing about San Jose City Council's Dec 8 vote ending the data center pause.
 
-Although Council adopted uniform development standards, approving roughly 12 queued AI data center projects through case by case permits without a cumulative environmental and grid impact study puts neighborhoods at risk. I urge you to require cumulative impact studies for AI related proposals and strictly enforce all rules through transparent public enforcement so utility bills, air quality, and low frequency noise are protected.
+Roughly 12 AI data center proposals are back in review. Checking them one by one is not enough. Please require cumulative impact studies for AI related proposals and strictly enforce city rules so electric bills, air quality, and neighborhood noise stay protected.
 
 Sincerely,
 ${nameLine}
@@ -72,9 +69,9 @@ ${locationLine}`;
   if (stance === 'for') {
     return `Dear Representative or Councilmember,
 
-I am writing as a resident of ${locationLine} regarding San Jose's December 8 adoption of Uniform Development Standards for data centers.
+I live in ${locationLine}, and I am writing about the data center rules San Jose passed on Dec 8.
 
-San Jose has long benefited from leading technological innovation, skilled union construction jobs, and commercial tax revenue. I support moving forward with projects under the newly adopted rules requiring 100% renewable electricity, 100% recycled or low water cooling, and prevailing wage labor while ensuring regional grid upgrades keep household rates fair.
+San Jose benefits from tech investment, union construction jobs, and local tax revenue. I support letting projects move ahead under the new rules requiring 100% clean power, recycled water cooling, and prevailing wages, as long as grid upgrades do not raise home electric bills.
 
 Sincerely,
 ${nameLine}
@@ -83,9 +80,9 @@ ${locationLine}`;
 
   return `Dear Representative or Councilmember,
 
-I am writing as a resident of ${locationLine} following the San Jose City Council's December 8 vote on Data Center Uniform Development Standards.
+I live in ${locationLine}, and I am writing about San Jose's new data center rules passed on Dec 8.
 
-Now that the temporary pause has ended and roughly a dozen queued projects can advance, strict public enforcement is critical. I urge you to closely monitor developer compliance with the 100% renewable electricity, potable water ban, 55 dB noise, 25 hours per year backup generator testing cap, 1,500 foot notice, and $50,101 per MW Energy Reliability Fee requirements so neighborhood health and utility bills are protected.
+Now that the freeze is over and about 12 projects can advance, strict enforcement matters. Please make sure builders follow every rule, including 100% clean power, the drinking water ban, the 55 dB noise limit, the 25 hour generator testing cap, 1,500 foot notice, and the $50,101 per MW fee.
 
 Sincerely,
 ${nameLine}
@@ -115,22 +112,17 @@ export default function CivicEngagementSection({
   };
 
   return (
-    <section
-      id="make-voice-count"
-      className="animate-page-enter bg-[#FBEEC2] py-12 sm:py-16"
-    >
+    <section id="make-voice-count" className="animate-page-enter bg-[#FBEEC2] py-12 sm:py-16">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 border-b-2 border-[#C1B398] pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="text-xs font-bold tracking-wider text-[#605951]">
-              <span className="border-b-2 border-[#61A6AB] pb-0.5">
-                05. Civic Engagement
-              </span>
+              <span className="border-b-2 border-[#61A6AB] pb-0.5">05. Take Action</span>
               <span aria-hidden="true" className="mx-2">·</span>
-              <span>Oversight After Dec 8 and Advocacy</span>
+              <span>Contact Leaders and Track Permits</span>
             </p>
             <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#605951] sm:text-4xl lg:text-5xl">
-              THE FUTURE OF SAN JOSE IS A PUBLIC DECISION.
+              How Residents Can Get Involved
             </h1>
           </div>
 
@@ -161,7 +153,7 @@ export default function CivicEngagementSection({
           </div>
         </div>
 
-        {/* Subview 1: Contact Reps, Energy Oversight and Public Hearings */}
+        {/* Subview 1: Ways to Speak Up */}
         {activeTab === 'outreach' && (
           <div key="outreach" className="animate-page-enter mt-10 space-y-10">
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -169,17 +161,16 @@ export default function CivicEngagementSection({
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs font-bold text-[#605951] border-b-2 border-[#61A6AB] pb-0.5">
-                      ACTION 01
+                      Step 1
                     </span>
                     <Landmark className="h-5 w-5 text-[#605951]" aria-hidden="true" />
                   </div>
                   <h2 className="mt-4 font-display text-xl font-bold text-[#605951]">
-                    CONTACT YOUR REPRESENTATIVES
+                    Contact Your Representatives
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-[#605951]">
-                    Send a letter directly to your California U.S. Senators, State Senator, or San
-                    Jose City Councilmember about grid enforcement, utility bills, and project
-                    approvals.
+                    Send a message to your City Councilmember, State Senator, or U.S. Senators about
+                    power bills and project approvals.
                   </p>
                 </div>
 
@@ -190,7 +181,7 @@ export default function CivicEngagementSection({
                     rel="noopener noreferrer"
                     className="flex items-center justify-between rounded-md border border-[#61A6AB] bg-[#605951] px-4 py-2.5 text-xs font-bold text-[#FBEEC2] transition-opacity hover:opacity-90"
                   >
-                    <span>Senator Site: Send a Letter (CA)</span>
+                    <span>Message CA U.S. Senators</span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </a>
                   <a
@@ -199,7 +190,7 @@ export default function CivicEngagementSection({
                     rel="noopener noreferrer"
                     className="flex items-center justify-between rounded-md border border-[#C1B398] bg-[#FBEEC2] px-4 py-2.5 text-xs font-bold text-[#605951] transition-colors hover:border-[#61A6AB] hover:bg-[#ACCEC0]"
                   >
-                    <span>Click here to find yours! (CA Lookup)</span>
+                    <span>Find Your State Rep</span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </a>
                 </div>
@@ -209,17 +200,16 @@ export default function CivicEngagementSection({
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs font-bold text-[#605951] border-b-2 border-[#61A6AB] pb-0.5">
-                      ACTION 02
+                      Step 2
                     </span>
                     <Megaphone className="h-5 w-5 text-[#605951]" aria-hidden="true" />
                   </div>
                   <h2 className="mt-4 font-display text-xl font-bold text-[#605951]">
-                    TRACK ENERGY AND AGENCY FILINGS
+                    Follow Energy Filings
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-[#605951]">
-                    Follow how San José Clean Energy and state agencies like the California Energy
-                    Commission oversee 100% renewable sourcing, grid upgrades, and large project
-                    licensing.
+                    Check San José Clean Energy and the California Energy Commission to see how clean
+                    power and big projects are reviewed.
                   </p>
                 </div>
 
@@ -230,7 +220,7 @@ export default function CivicEngagementSection({
                     rel="noopener noreferrer"
                     className="flex items-center justify-between rounded-md border-2 border-[#61A6AB] bg-[#FBEEC2] px-4 py-2.5 text-xs font-bold text-[#605951] transition-colors hover:bg-[#ACCEC0]"
                   >
-                    <span>San José Clean Energy (Official)</span>
+                    <span>San José Clean Energy</span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </a>
                   <a
@@ -239,7 +229,7 @@ export default function CivicEngagementSection({
                     rel="noopener noreferrer"
                     className="flex items-center justify-between rounded-md border border-[#C1B398] bg-[#FBEEC2] px-4 py-2.5 text-xs font-bold text-[#605951] transition-colors hover:border-[#61A6AB] hover:bg-[#ACCEC0]"
                   >
-                    <span>California Energy Commission (CEC)</span>
+                    <span>California Energy Commission</span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </a>
                 </div>
@@ -249,17 +239,16 @@ export default function CivicEngagementSection({
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs font-bold text-[#605951] border-b-2 border-[#61A6AB] pb-0.5">
-                      ACTION 03
+                      Step 3
                     </span>
                     <CalendarDays className="h-5 w-5 text-[#605951]" aria-hidden="true" />
                   </div>
                   <h2 className="mt-4 font-display text-xl font-bold text-[#605951]">
-                    ATTEND PUBLIC HEARINGS AND TOWN HALLS
+                    Show Up to City Hearings
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-[#605951]">
-                    Now that roughly 12 queued projects are advancing project by project, residents
-                    within 1,500 feet can monitor planning hearings and speak at City Hall (200 E.
-                    Santa Clara St.).
+                    Around 12 sites still need permits one by one. Neighbors within 1,500 feet get
+                    notice and can speak at City Hall (200 E. Santa Clara St.).
                   </p>
                 </div>
 
@@ -270,7 +259,7 @@ export default function CivicEngagementSection({
                     rel="noopener noreferrer"
                     className="flex items-center justify-between rounded-md border-2 border-[#61A6AB] bg-[#FBEEC2] px-4 py-2.5 text-xs font-bold text-[#605951] transition-colors hover:bg-[#ACCEC0]"
                   >
-                    <span>City Council Agendas and Hearings</span>
+                    <span>City Council Agendas</span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </a>
                   <a
@@ -279,7 +268,7 @@ export default function CivicEngagementSection({
                     rel="noopener noreferrer"
                     className="flex items-center justify-between rounded-md border border-[#C1B398] bg-[#FBEEC2] px-4 py-2.5 text-xs font-bold text-[#605951] transition-colors hover:border-[#61A6AB] hover:bg-[#ACCEC0]"
                   >
-                    <span>Adopted Standards (City Planning)</span>
+                    <span>City Planning Rules</span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </a>
                 </div>
@@ -289,7 +278,7 @@ export default function CivicEngagementSection({
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="lg:col-span-7 rounded-xl border border-[#C1B398] bg-[#DEEBE5] p-6 sm:p-7">
                 <h2 className="font-display text-xl font-bold text-[#605951]">
-                  Official Representative and Council Directory
+                  Official Contact Links
                 </h2>
                 <ul className="mt-4 divide-y divide-[#C1B398]">
                   {REPRESENTATIVE_LINKS.map((item) => (
@@ -325,7 +314,7 @@ export default function CivicEngagementSection({
                 {!cityHallErr ? (
                   <img
                     src="./src/assets/real/sj_city_hall.jpg"
-                    alt="Actual exterior photograph of San Jose City Hall rotunda"
+                    alt="Exterior photograph of San Jose City Hall rotunda"
                     referrerPolicy="no-referrer"
                     onError={() => setCityHallErr(true)}
                     className="h-56 w-full object-cover border-b border-[#C1B398]"
@@ -337,34 +326,32 @@ export default function CivicEngagementSection({
                 )}
                 <div className="p-6">
                   <p className="text-xs leading-relaxed text-[#605951]">
-                    Public comments at San Jose City Hall allow residents to oversee permit reviews,
-                    grid upgrades, and enforcement of the December 8 standards directly (HarshLight,
-                    CC BY 2.0).
+                    Public comments at City Hall are how residents push for enforcement of the Dec
+                    8 standards (HarshLight, CC BY 2.0).
                   </p>
                   <button
                     type="button"
                     onClick={() => onTabChange('letter')}
                     className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md border border-[#61A6AB] bg-[#605951] px-4 py-2.5 text-xs font-bold text-[#FBEEC2] hover:opacity-90 transition-opacity"
                   >
-                    <span>Draft a Letter to Your Representative →</span>
+                    <span>Write a Letter →</span>
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* Closing Call to Action Banner */}
+            {/* Closing Banner */}
             <div className="rounded-xl border border-[#C1B398] bg-[#ACCEC0] p-6 sm:p-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-2xl">
-                <p className="font-mono text-xs font-bold tracking-wider text-[#605951] border-b-2 border-[#605951] pb-0.5 inline-block">
-                  AGAINST OR FOR? TAKE ACTION NOW!
+                <p className="font-mono text-xs font-bold text-[#605951] border-b-2 border-[#605951] pb-0.5 inline-block">
+                  Speak Up
                 </p>
                 <h2 className="mt-2 font-display text-2xl font-bold text-[#605951]">
-                  Don&rsquo;t Let Project Approvals Happen Without San Jose Residents
+                  Do Not Let Permits Pass Quietly
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[#605951]">
-                  Check which Council District you live in, track individual project permits under
-                  the new 1,500 foot notice rule, and send a direct letter holding officials
-                  accountable for clean energy, noise, water, and utility bill safeguards.
+                  Check your Council district, watch local permits under the 1,500 foot notice rule,
+                  and send a message to your representatives.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3 shrink-0">
@@ -373,7 +360,7 @@ export default function CivicEngagementSection({
                   onClick={() => onTabChange('letter')}
                   className="inline-flex items-center gap-2 rounded-md border border-[#61A6AB] bg-[#605951] px-5 py-3 text-xs font-bold text-[#FBEEC2] hover:opacity-90 transition-opacity"
                 >
-                  <span>Write Your Letter</span>
+                  <span>Write a Letter</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
                 <a
@@ -390,20 +377,19 @@ export default function CivicEngagementSection({
           </div>
         )}
 
-        {/* Subview 2: AGAINST OR FOR? TAKE ACTION NOW! Letter Builder */}
+        {/* Subview 2: Write a Letter */}
         {activeTab === 'letter' && (
           <div key="letter" className="animate-page-enter mt-10 max-w-3xl">
             <div className="rounded-xl border-2 border-[#61A6AB] bg-[#DEEBE5] p-6 sm:p-8">
-              <p className="font-mono text-xs font-bold tracking-wider text-[#605951] border-b-2 border-[#61A6AB] pb-0.5 inline-block">
-                AGAINST OR FOR? TAKE ACTION NOW!
+              <p className="font-mono text-xs font-bold text-[#605951] border-b-2 border-[#61A6AB] pb-0.5 inline-block">
+                Letter Template
               </p>
               <h2 className="mt-2 font-display text-2xl font-bold text-[#605951]">
-                Draft a Letter to Your Senator or Councilmember
+                Write to Your Senator or Councilmember
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[#605951]">
-                Select your stance below to generate a personalized letter, copy it to your
-                clipboard, and paste it directly into the official U.S. Senate or California
-                Legislature contact form.
+                Pick your stance, add your name, copy the message, and paste it into an official
+                contact form.
               </p>
 
               <div
@@ -421,7 +407,7 @@ export default function CivicEngagementSection({
                       : 'border border-[#C1B398] bg-[#FBEEC2] text-[#605951] hover:border-[#61A6AB] hover:bg-[#ACCEC0]'
                   }`}
                 >
-                  Demand Cumulative Studies
+                  Require Combined Studies
                 </button>
                 <button
                   type="button"
@@ -433,7 +419,7 @@ export default function CivicEngagementSection({
                       : 'border border-[#C1B398] bg-[#FBEEC2] text-[#605951] hover:border-[#61A6AB] hover:bg-[#ACCEC0]'
                   }`}
                 >
-                  Strict Enforcement Oversight
+                  Enforce Every Dec 8 Rule
                 </button>
                 <button
                   type="button"
@@ -445,7 +431,7 @@ export default function CivicEngagementSection({
                       : 'border border-[#C1B398] bg-[#FBEEC2] text-[#605951] hover:border-[#61A6AB] hover:bg-[#ACCEC0]'
                   }`}
                 >
-                  For Regulated Growth
+                  Support Regulated Growth
                 </button>
               </div>
 
@@ -468,7 +454,7 @@ export default function CivicEngagementSection({
                     htmlFor="letter-district"
                     className="block text-xs font-bold text-[#605951]"
                   >
-                    City, Neighborhood, or District
+                    Neighborhood or District
                   </label>
                   <input
                     id="letter-district"
@@ -488,7 +474,7 @@ export default function CivicEngagementSection({
                 <textarea
                   id="letter-preview"
                   readOnly
-                  rows={9}
+                  rows={8}
                   value={letterText}
                   className="mt-1.5 w-full rounded-md border border-[#C1B398] bg-[#FBEEC2] p-4 font-sans text-xs leading-relaxed text-[#605951] focus:border-[#61A6AB] focus:outline-none sm:text-sm"
                 />
@@ -501,7 +487,7 @@ export default function CivicEngagementSection({
                   className="inline-flex items-center gap-2 rounded-md border border-[#61A6AB] bg-[#605951] px-5 py-2.5 text-xs font-bold text-[#FBEEC2] transition-opacity hover:opacity-90"
                 >
                   {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                  <span>{copied ? 'Letter Copied' : 'Copy Letter Text'}</span>
+                  <span>{copied ? 'Copied' : 'Copy Letter'}</span>
                 </button>
 
                 <a

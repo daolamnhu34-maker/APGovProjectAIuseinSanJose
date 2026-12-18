@@ -27,7 +27,7 @@ export default function PagePager({activePage, onNavigate}: PagePagerProps) {
               <ArrowLeft className="h-4 w-4 shrink-0 text-[#605951]" aria-hidden="true" />
               <div>
                 <p className="font-mono text-[11px] font-bold text-[#605951]">
-                  PREVIOUS · {prevPage.chapterNumber}
+                  Back · {prevPage.chapterNumber}
                 </p>
                 <p className="font-display text-sm font-bold text-[#605951] underline decoration-[#61A6AB] decoration-2 underline-offset-2">
                   {prevPage.label}: {prevPage.subtitle}
@@ -35,9 +35,7 @@ export default function PagePager({activePage, onNavigate}: PagePagerProps) {
               </div>
             </button>
           ) : (
-            <div className="text-xs font-semibold text-[#605951]">
-              Page 00 · Overview Start
-            </div>
+            <div className="text-xs font-semibold text-[#605951]">Page 00 · Overview</div>
           )}
         </div>
 
@@ -50,7 +48,7 @@ export default function PagePager({activePage, onNavigate}: PagePagerProps) {
             >
               <div>
                 <p className="font-mono text-[11px] font-bold text-[#ACCEC0]">
-                  NEXT PAGE · {nextPage.chapterNumber}
+                  Next · {nextPage.chapterNumber}
                 </p>
                 <p className="font-display text-sm font-bold text-[#FBEEC2]">
                   {nextPage.label}: {nextPage.subtitle}

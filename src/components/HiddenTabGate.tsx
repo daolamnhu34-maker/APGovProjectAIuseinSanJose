@@ -17,8 +17,8 @@ interface HiddenTabGateProps {
 
 export default function HiddenTabGate({
   gateId,
-  label = 'Optional supplementary details (Hidden Tab Gate)',
-  hint = 'Select a tab to peek, or scroll down to read the full reference digest',
+  label = 'Extra Details (Hidden Tab Gate)',
+  hint = 'Pick a tab to open it, or read everything in the summary box below',
   items,
   forceOpenAll,
 }: HiddenTabGateProps) {
@@ -127,7 +127,7 @@ export default function HiddenTabGate({
               }}
               className="rounded border border-[#C1B398] bg-[#FBEEC2] px-2.5 py-1 text-xs font-semibold text-[#605951] hover:border-[#61A6AB] hover:bg-[#ACCEC0] transition-colors"
             >
-              Collapse
+              Close
             </button>
           </div>
           <p className="mt-2 text-sm leading-relaxed text-[#605951]">{activeItem.body}</p>

@@ -17,10 +17,10 @@ interface CrossroadsSectionProps {
 }
 
 const TABS = [
-  {id: 'brief', label: 'The Conflict and Dec 8 Outcome'},
-  {id: 'map', label: 'San Jose Locations Guide'},
-  {id: 'timeline', label: 'Council Timeline'},
-  {id: 'comparison', label: 'Grid vs. Community'},
+  {id: 'brief', label: 'The Dec 8 Vote'},
+  {id: 'map', label: 'San Jose Sites'},
+  {id: 'timeline', label: 'Timeline'},
+  {id: 'comparison', label: 'Grid vs. Neighborhoods'},
 ];
 
 export default function CrossroadsSection({
@@ -32,20 +32,17 @@ export default function CrossroadsSection({
   const [linesErr, setLinesErr] = useState(false);
 
   return (
-    <section
-      id="crossroads"
-      className="animate-page-enter bg-[#FBEEC2] py-12 sm:py-16"
-    >
+    <section id="crossroads" className="animate-page-enter bg-[#FBEEC2] py-12 sm:py-16">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 border-b-2 border-[#C1B398] pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="text-xs font-bold tracking-wider text-[#605951]">
-              <span className="border-b-2 border-[#61A6AB] pb-0.5">01. The Growing Conflict</span>
+              <span className="border-b-2 border-[#61A6AB] pb-0.5">01. What Happened</span>
               <span aria-hidden="true" className="mx-2">·</span>
               <span>San Jose City Council and Land Use</span>
             </p>
             <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#605951] sm:text-4xl lg:text-5xl">
-              A CITY AT A CROSSROADS
+              San Jose Is at a Crossroads
             </h1>
           </div>
 
@@ -84,21 +81,19 @@ export default function CrossroadsSection({
           >
             <article className="lg:col-span-8 space-y-5 text-base leading-relaxed text-[#605951]">
               <h2 className="font-display text-2xl font-bold text-[#605951]">
-                The Conflict and December 8 Vote
+                The Fight Over New Data Centers
               </h2>
               <p>
-                For decades, San Jose courted technology campuses as engines of regional
-                prosperity. Today, a new generation of industrial facilities is testing the limits
-                of Silicon Valley&rsquo;s physical infrastructure. Unlike office parks, large scale
-                AI data centers pack immense computing power into windowless buildings, demanding
-                tens of megawatts of nonstop electricity, cooling systems, and backup generators.
+                For years, San Jose wanted more tech offices because they brought jobs and tax
+                money. AI data centers are different. They are windowless buildings packed with
+                servers that run all day and night. Each one can ask for tens of megawatts of power,
+                constant cooling, and rows of backup diesel generators.
               </p>
               <p>
-                As roughly a dozen large data center proposals entered San Jose&rsquo;s planning
-                pipeline, neighborhood residents and climate coalitions raised urgent alarms. This
-                pressure led to a unanimous <strong className="font-bold">November 17, 2026</strong>{' '}
-                three week temporary moratorium after reporting showed a major proposed Google
-                facility on Disk Drive in Alviso could clear review under older rules{' '}
+                Around a dozen big data center projects applied to build in San Jose. Neighbors and
+                climate groups pushed back. On <strong className="font-bold">November 17, 2026</strong>
+                , the City Council unanimously passed a three week freeze after news broke that a
+                huge Google project on Disk Drive in Alviso might get approved under older rules{' '}
                 <a
                   href="https://sanjosespotlight.com/san-jose-enacts-temporary-data-center-moratorium/"
                   target="_blank"
@@ -110,15 +105,14 @@ export default function CrossroadsSection({
                 .
               </p>
               <p>
-                On <strong className="font-bold">December 8, 2026</strong>, after roughly 220 public
-                comments, the San Jose City Council voted{' '}
+                On <strong className="font-bold">December 8, 2026</strong>, after about 220 public
+                comments, the Council voted{' '}
                 <strong className="font-bold underline decoration-[#61A6AB] decoration-2 underline-offset-4">
                   10 to 1
                 </strong>{' '}
-                to adopt strict Uniform Development Standards effective immediately. That decision
-                lifted the temporary pause for roughly 12 queued projects, while District 2
-                Councilmember Pamela Campos cast the sole dissenting vote in favor of a 45 day
-                extended moratorium{' '}
+                to pass strict new standards right away and end the pause. That reopened permitting
+                for roughly 12 queued projects. Councilmember Pamela Campos cast the only No vote
+                because she wanted a 45 day pause extension{' '}
                 <a
                   href="https://www.kqed.org/news/12113263/san-jose-approves-data-center-standards-bucking-moratorium-trend"
                   target="_blank"
@@ -134,12 +128,11 @@ export default function CrossroadsSection({
               <div className="grid grid-cols-1 gap-5 rounded-lg border border-[#C1B398] bg-[#DEEBE5] p-5 sm:grid-cols-2">
                 <div>
                   <p className="font-mono text-xs font-bold text-[#605951] border-b-2 border-[#61A6AB] pb-1 inline-block">
-                    PERSPECTIVE · MAYOR AND COUNCIL MAJORITY (10)
+                    Why 10 Councilmembers Voted Yes
                   </p>
                   <p className="mt-2.5 text-xs leading-relaxed text-[#605951]">
-                    Supporters and labor unions argued that adopting binding clean energy, recycled
-                    water, and prevailing wage standards protects neighborhoods without driving
-                    jobs and tax revenue to neighboring cities{' '}
+                    Supporters and unions said the new clean energy, water, and union wage rules
+                    protect residents without pushing jobs and taxes to other cities{' '}
                     <a
                       href="https://thesantaclara.org/city-of-san-jose-passes-new-datacenter-regulations/"
                       target="_blank"
@@ -153,13 +146,12 @@ export default function CrossroadsSection({
                 </div>
                 <div className="border-t border-[#C1B398] pt-4 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5">
                   <p className="font-mono text-xs font-bold text-[#605951] border-b-2 border-[#C1B398] pb-1 inline-block">
-                    PERSPECTIVE · DISSENTING VOTE (1) AND NEIGHBORS
+                    Why Campos and Neighbors Disagreed
                   </p>
                   <p className="mt-2.5 text-xs leading-relaxed text-[#605951]">
-                    Councilmember Pamela Campos and coalitions like{' '}
-                    <em>People Over Data Centers</em> argued a 45 day extension was needed to study
-                    cumulative grid strain, utility bills, and low frequency noise before reopening
-                    the pipeline{' '}
+                    Councilmember Pamela Campos and groups like <em>People Over Data Centers</em>{' '}
+                    wanted 45 more days to study total grid strain, electric bills, and low rumble
+                    noise before letting projects move ahead{' '}
                     <a
                       href="https://sanjosespotlight.com/san-jose-adopts-development-standards-for-data-centers/"
                       target="_blank"
@@ -180,14 +172,14 @@ export default function CrossroadsSection({
                   className="inline-flex items-center gap-2 rounded-md border-2 border-[#61A6AB] bg-[#605951] px-4 py-2.5 text-xs font-bold text-[#FBEEC2] hover:opacity-90 transition-opacity"
                 >
                   <MapPin className="h-3.5 w-3.5 text-[#ACCEC0]" aria-hidden="true" />
-                  <span>Open San Jose Locations Guide</span>
+                  <span>See San Jose Sites</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => onTabChange('timeline')}
                   className="inline-flex items-center gap-2 rounded-md border border-[#C1B398] bg-[#DEEBE5] px-4 py-2.5 text-xs font-bold text-[#605951] hover:border-[#61A6AB] hover:bg-[#ACCEC0] transition-colors"
                 >
-                  <span>View Council Timeline</span>
+                  <span>View Timeline</span>
                 </button>
               </div>
             </article>
@@ -198,31 +190,30 @@ export default function CrossroadsSection({
             >
               <div className="flex items-center justify-between border-b border-[#C1B398] pb-4">
                 <span className="text-xs font-bold tracking-wider text-[#605951]">
-                  COUNCIL DECISION RECORD
+                  How Council Voted
                 </span>
                 <Calendar className="h-4 w-4 text-[#605951]" aria-hidden="true" />
               </div>
 
               <h3 className="mt-5 font-display text-2xl font-bold text-[#605951]">
-                December 8, 2026 Vote
+                December 8, 2026
               </h3>
               <p className="mt-2 font-mono text-xs font-bold text-[#605951] underline decoration-[#61A6AB] decoration-2 underline-offset-4">
-                PASSED 10 to 1 · Uniform Standards Effective Immediately
+                Passed 10 to 1 · Rules Active Now
               </p>
 
               <p className="mt-4 text-sm leading-relaxed text-[#605951]">
-                The Council adopted mandatory clean energy, recycled water, noise, labor, and fee
-                rules immediately, ending the November 17 freeze for roughly 12 queued projects.
-                Councilmember Pamela Campos cast the lone <strong>No</strong> vote.
+                The Council passed clean power, recycled water, noise, union wage, and fee rules
+                right away. That ended the Nov 17 freeze for about 12 projects. Pamela Campos was
+                the only <strong>No</strong> vote.
               </p>
 
               <div className="mt-5 border-t border-[#C1B398] pt-4 space-y-3 text-xs leading-relaxed text-[#605951]">
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#605951]" aria-hidden="true" />
                   <span>
-                    <strong>What happened to the pause:</strong> A last minute memo proposing a 45
-                    day extended moratorium failed to gain majority support, reopening project by
-                    project permitting under the new rules.
+                    <strong>What changed:</strong> A 45 day pause extension failed, so each project
+                    now goes through city review one by one under the new rules.
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-3 pt-1">
@@ -263,14 +254,13 @@ export default function CrossroadsSection({
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="font-mono text-xs font-bold text-[#605951] border-b-2 border-[#61A6AB] pb-0.5 inline-block">
-                  CHRONOLOGICAL RECORD · 4 KEY STAGES
+                  Step by Step
                 </p>
                 <h2 className="mt-2 font-display text-2xl font-bold text-[#605951] sm:text-3xl">
-                  Timeline: From Pipeline Surge to the December 8 Vote
+                  How We Got to the December 8 Vote
                 </h2>
                 <p className="mt-1 max-w-2xl text-sm text-[#605951]">
-                  Verified developments from 2025 through the November 17 emergency pause and
-                  December 8 City Council decision.
+                  Here is how the debate unfolded from 2025 through December 2026.
                 </p>
               </div>
               <p className="font-mono text-xs font-semibold text-[#605951] tabular-nums">
@@ -289,7 +279,7 @@ export default function CrossroadsSection({
                       <span className="font-mono font-bold text-[#605951] tabular-nums border-b-2 border-[#61A6AB] pb-0.5">
                         0{idx + 1} · {event.date}
                       </span>
-                      <span className="font-mono text-[11px] font-bold uppercase text-[#605951]">
+                      <span className="font-mono text-[11px] font-bold text-[#605951]">
                         {event.statusTag} · {event.phase}
                       </span>
                     </div>
@@ -331,19 +321,18 @@ export default function CrossroadsSection({
                 {!substationErr ? (
                   <img
                     src="./src/assets/real/ca_substation.jpg"
-                    alt="Actual California PG&E electrical substation and overhead lines at twilight"
+                    alt="California PG&E electrical substation and overhead lines at twilight"
                     referrerPolicy="no-referrer"
                     onError={() => setSubstationErr(true)}
                     className="h-48 w-full object-cover"
                   />
                 ) : (
                   <div className="flex h-48 w-full items-center justify-center bg-[#ACCEC0] text-xs font-semibold text-[#605951]">
-                    California Electrical Substation Infrastructure
+                    California Electrical Substation
                   </div>
                 )}
                 <figcaption className="border-t border-[#C1B398] px-4 py-3 text-xs italic text-[#605951]">
-                  Fig. 1: Actual California PG&amp;E substation infrastructure (Johan Jönsson,
-                  Wikimedia Commons, Creative Commons ShareAlike 4.0).
+                  Fig. 1: California PG&amp;E substation (Johan Jönsson, Wikimedia Commons, CC SA 4.0).
                 </figcaption>
               </figure>
 
@@ -351,19 +340,18 @@ export default function CrossroadsSection({
                 {!linesErr ? (
                   <img
                     src="./src/assets/real/ca_powerlines.jpg"
-                    alt="Actual high voltage PG&E 500 kV transmission line tower in California"
+                    alt="High voltage PG&E 500 kV transmission line tower in California"
                     referrerPolicy="no-referrer"
                     onError={() => setLinesErr(true)}
                     className="h-48 w-full object-cover"
                   />
                 ) : (
                   <div className="flex h-48 w-full items-center justify-center bg-[#ACCEC0] text-xs font-semibold text-[#605951]">
-                    California 500 kV Transmission Corridor
+                    California 500 kV Power Lines
                   </div>
                 )}
                 <figcaption className="border-t border-[#C1B398] px-4 py-3 text-xs italic text-[#605951]">
-                  Fig. 2: High voltage PG&amp;E transmission towers carrying regional grid supply
-                  (Wikimedia Commons, Creative Commons ShareAlike 3.0).
+                  Fig. 2: High voltage PG&amp;E power towers (Wikimedia Commons, CC SA 3.0).
                 </figcaption>
               </figure>
             </div>
@@ -371,13 +359,13 @@ export default function CrossroadsSection({
             <div className="lg:col-span-7 flex flex-col justify-between rounded-lg border border-[#C1B398] bg-[#DEEBE5] p-6 sm:p-8">
               <div>
                 <p className="font-mono text-xs font-bold text-[#605951] border-b-2 border-[#61A6AB] pb-0.5 inline-block">
-                  GRID VS. COMMUNITY COMPARISON
+                  Side by Side
                 </p>
                 <h2 className="mt-2 font-display text-2xl font-bold text-[#605951]">
-                  Two Competing Realities in Silicon Valley
+                  Two Sides of San Jose&rsquo;s Growth
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[#605951]">
-                  Why rapid AI infrastructure growth collided with neighborhood capacity concerns.
+                  Big power needs ran straight into neighborhood limits.
                 </p>
               </div>
 
@@ -385,35 +373,35 @@ export default function CrossroadsSection({
                 <div className="rounded-md border border-[#C1B398] bg-[#FBEEC2] p-5 space-y-3">
                   <div className="flex items-center gap-2 text-[#605951] border-b-2 border-[#61A6AB] pb-2">
                     <Server className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <h3 className="font-display text-sm font-bold tracking-wide text-[#605951]">
-                      AI Infrastructure Pace
+                    <h3 className="font-display text-sm font-bold text-[#605951]">
+                      What Developers Need
                     </h3>
                   </div>
                   <ul className="space-y-2.5 text-sm leading-relaxed text-[#605951]">
-                    <li>Roughly 12 queued facilities now advancing under the Dec 8 uniform standards.</li>
-                    <li>Facilities drawing 10 MW or more operate 24/7 with high cooling and backup demands.</li>
-                    <li>Developers and union trades pushed to avoid an extended 45 day pause.</li>
+                    <li>About 12 sites in line can move forward under the Dec 8 rules.</li>
+                    <li>Buildings using 10 MW or more need power, cooling, and backup units 24/7.</li>
+                    <li>Builders and unions wanted to avoid a longer 45 day freeze.</li>
                   </ul>
                 </div>
 
                 <div className="rounded-md border border-[#C1B398] bg-[#FBEEC2] p-5 space-y-3">
                   <div className="flex items-center gap-2 text-[#605951] border-b-2 border-[#ACCEC0] pb-2">
                     <Users className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <h3 className="font-display text-sm font-bold tracking-wide text-[#605951]">
-                      Local Community Pressures
+                    <h3 className="font-display text-sm font-bold text-[#605951]">
+                      What Neighbors Worry About
                     </h3>
                   </div>
                   <ul className="space-y-2.5 text-sm leading-relaxed text-[#605951]">
-                    <li>Residents fear higher utility bills from grid upgrades and surging demand.</li>
-                    <li>Neighborhoods in Alviso worry 55 dB limits still miss low frequency noise.</li>
-                    <li>Advocates continue demanding cumulative environmental and health reviews.</li>
+                    <li>People worry paying for grid upgrades will raise monthly electric bills.</li>
+                    <li>Alviso neighbors say a 55 dB limit misses deep low frequency hum.</li>
+                    <li>Groups still want studies that check all projects together.</li>
                   </ul>
                 </div>
               </div>
 
               <div className="mt-6 border-t border-[#C1B398] pt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#605951]">
                 <span>
-                  Cited reporting:{' '}
+                  Sources:{' '}
                   <a
                     href="https://thesantaclara.org/city-of-san-jose-passes-new-datacenter-regulations/"
                     target="_blank"
@@ -438,7 +426,7 @@ export default function CrossroadsSection({
                     onClick={() => onNavigate('hidden-costs', 'energy-dashboard')}
                     className="font-bold underline decoration-[#61A6AB] decoration-2 underline-offset-4 hover:bg-[#ACCEC0]"
                   >
-                    Next: Energy and Hidden Costs →
+                    Next: Power and Hidden Costs →
                   </button>
                 )}
               </div>

@@ -10,9 +10,9 @@ interface HiddenCostsSectionProps {
 }
 
 const TABS = [
-  {id: 'energy-dashboard', label: 'Energy and Megawatt Dashboard'},
-  {id: 'explorer', label: 'Environmental Impact (4 Pillars)'},
-  {id: 'gallery', label: 'Actual Infrastructure Photos'},
+  {id: 'energy-dashboard', label: 'Power Numbers'},
+  {id: 'explorer', label: 'Four Big Impacts'},
+  {id: 'gallery', label: 'Site Photos'},
 ];
 
 const COST_ICONS: Record<HiddenCostItem['id'], typeof Zap> = {
@@ -34,22 +34,17 @@ export default function HiddenCostsSection({
   };
 
   return (
-    <section
-      id="hidden-costs"
-      className="animate-page-enter bg-[#DEEBE5] py-12 sm:py-16"
-    >
+    <section id="hidden-costs" className="animate-page-enter bg-[#DEEBE5] py-12 sm:py-16">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 border-b-2 border-[#C1B398] pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="text-xs font-bold tracking-wider text-[#605951]">
-              <span className="border-b-2 border-[#61A6AB] pb-0.5">
-                02. Energy and Environmental Impact
-              </span>
+              <span className="border-b-2 border-[#61A6AB] pb-0.5">02. Hidden Costs</span>
               <span aria-hidden="true" className="mx-2">·</span>
-              <span>Power Grid, Water, Noise and Air</span>
+              <span>Power, Noise, Air, and Water</span>
             </p>
             <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#605951] sm:text-4xl lg:text-5xl">
-              WHAT DOES IT COST TO POWER AI?
+              What It Takes to Power AI
             </h1>
           </div>
 
@@ -80,28 +75,27 @@ export default function HiddenCostsSection({
           </div>
         </div>
 
-        {/* Subview 1: Energy and Megawatt Dashboard */}
+        {/* Subview 1: Power Numbers */}
         {activeTab === 'energy-dashboard' && (
           <div key="energy-dashboard" className="animate-page-enter">
             <EnergyDashboard />
           </div>
         )}
 
-        {/* Subview 2: Environmental Impact (4 Pillars with Hidden Tab Gates + Reference Digest) */}
+        {/* Subview 2: Four Big Impacts */}
         {activeTab === 'explorer' && (
           <div key="explorer" className="animate-page-enter mt-10 space-y-8">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="font-mono text-xs font-bold text-[#605951] border-b-2 border-[#61A6AB] pb-0.5 inline-block">
-                  ENVIRONMENTAL IMPACT (4 PILLARS)
+                  Four Impacts
                 </p>
                 <h2 className="mt-2 font-display text-2xl font-bold text-[#605951] sm:text-3xl">
-                  Energy, Noise, Air and Water Impacts
+                  Power, Noise, Air, and Water
                 </h2>
                 <p className="mt-1 max-w-2xl text-sm text-[#605951]">
-                  Core infrastructure facts and step breakdowns appear openly below. Optional Hidden
-                  Tab Gates let you inspect resident concerns or adopted policies in place, and
-                  every detail also appears in the reference digest underneath.
+                  Read the basics on each card. Use the tabs if you want to check neighbor worries or
+                  the city’s response, or read all notes in the summary box at the bottom.
                 </p>
               </div>
 
@@ -115,7 +109,7 @@ export default function HiddenCostsSection({
                     : 'bg-[#FBEEC2] text-[#605951] hover:bg-[#ACCEC0]'
                 }`}
               >
-                {openAllGates ? 'Close All Tab Gates' : 'Open All Tab Gates'}
+                {openAllGates ? 'Close All Tabs' : 'Open All Tabs'}
               </button>
             </div>
 
@@ -154,7 +148,6 @@ export default function HiddenCostsSection({
                         </h3>
                         <p className="text-sm leading-relaxed text-[#605951]">{cost.summary}</p>
 
-                        {/* 3 Step Story Chain */}
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                           {cost.visualSteps.map((vs) => (
                             <div
@@ -172,9 +165,7 @@ export default function HiddenCostsSection({
                         </div>
 
                         <div className="rounded-md border border-[#C1B398] bg-[#DEEBE5] p-4">
-                          <h4 className="text-xs font-bold tracking-wider text-[#605951]">
-                            VERIFIED INFRASTRUCTURE CONTEXT
-                          </h4>
+                          <h4 className="text-xs font-bold text-[#605951]">The Facts</h4>
                           <p className="mt-1.5 text-sm leading-relaxed text-[#605951]">
                             {cost.verifiedContext}
                           </p>
@@ -193,7 +184,7 @@ export default function HiddenCostsSection({
                             />
                           ) : (
                             <div className="flex h-56 w-full items-center justify-center bg-[#ACCEC0] text-xs font-semibold text-[#605951]">
-                              {cost.shortLabel} Infrastructure
+                              {cost.shortLabel}
                             </div>
                           )}
                           <figcaption className="border-t border-[#C1B398] px-4 py-3 text-xs italic text-[#605951]">
@@ -206,18 +197,19 @@ export default function HiddenCostsSection({
                     <HiddenTabGate
                       gateId={`cost-${cost.id}`}
                       forceOpenAll={openAllGates}
-                      hint="Select a tab to inspect local impact or policy response, or read all notes in the digest below"
+                      label="Extra Notes (Hidden Tab Gate)"
+                      hint="Click a tab to peek, or scroll to the summary below"
                       items={[
                         {
                           id: 'concerns',
-                          label: 'Why Residents Are Concerned',
-                          title: `Resident Impact · ${cost.shortLabel}`,
+                          label: 'Why Residents Worry',
+                          title: `What Neighbors Said · ${cost.shortLabel}`,
                           body: cost.communityImpact,
                         },
                         {
                           id: 'policy',
-                          label: 'Adopted Policy Response',
-                          title: `December 8 Policy Rule · ${cost.shortLabel}`,
+                          label: 'What Dec 8 Rules Do',
+                          title: `Dec 8 Rule · ${cost.shortLabel}`,
                           body: cost.policyConnection,
                         },
                       ]}
@@ -227,17 +219,17 @@ export default function HiddenCostsSection({
               })}
             </div>
 
-            {/* Reference Digest */}
+            {/* Summary Box */}
             <div
               id="environmental-digest"
               className="rounded-xl border border-[#C1B398] bg-[#ACCEC0] p-6 sm:p-8"
             >
               <h3 className="font-display text-xl font-bold text-[#605951] border-b-2 border-[#61A6AB] pb-2 inline-block">
-                Environmental Reference Digest
+                All Notes in One Place
               </h3>
               <p className="mt-2 text-sm text-[#605951]">
-                All resident concerns and adopted December 8 policy responses from the tab gates
-                above also appear openly below.
+                Everything from the tabs above is listed openly here so you do not have to click
+                around.
               </p>
 
               <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -250,17 +242,13 @@ export default function HiddenCostsSection({
                       {cost.shortLabel} ({cost.keyMetricValue})
                     </h4>
                     <div>
-                      <p className="text-xs font-bold uppercase text-[#605951]">
-                        Why Residents Are Concerned
-                      </p>
+                      <p className="text-xs font-bold text-[#605951]">Why Residents Worry</p>
                       <p className="mt-1 text-xs leading-relaxed text-[#605951]">
                         {cost.communityImpact}
                       </p>
                     </div>
                     <div className="border-t border-[#C1B398] pt-2.5">
-                      <p className="text-xs font-bold uppercase text-[#605951]">
-                        Adopted Policy Response
-                      </p>
+                      <p className="text-xs font-bold text-[#605951]">What Dec 8 Rules Do</p>
                       <p className="mt-1 text-xs leading-relaxed text-[#605951]">
                         {cost.policyConnection}
                       </p>
@@ -272,36 +260,35 @@ export default function HiddenCostsSection({
           </div>
         )}
 
-        {/* Subview 3: Actual Infrastructure Photos Gallery */}
+        {/* Subview 3: Real Infrastructure Photos */}
         {activeTab === 'gallery' && (
           <div key="gallery" className="animate-page-enter mt-10">
             <p className="font-mono text-xs font-bold text-[#605951] border-b-2 border-[#61A6AB] pb-0.5 inline-block">
-              DOCUMENTARY PHOTOGRAPHY
+              Real Photos
             </p>
             <h2 className="mt-2 font-display text-2xl font-bold text-[#605951]">
-              Actual Infrastructure Photos
+              What Data Center Gear Looks Like
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#605951] max-w-2xl">
-              Actual documentary photographs showing the physical machinery behind everyday AI
-              queries, including server halls, cooling towers, rooftop fan rows, and diesel standby
-              units.
+              These photos show the actual hardware behind AI apps: server aisles, rooftop fans,
+              cooling towers, and backup diesel generators.
             </p>
 
             <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
               <figure className="overflow-hidden rounded-lg border border-[#C1B398] bg-[#FBEEC2]">
                 <img
                   src="./src/assets/real/datacenter_servers.jpg"
-                  alt="Actual server racks inside a data center"
+                  alt="Server racks inside a data center"
                   referrerPolicy="no-referrer"
                   className="h-56 w-full object-cover border-b border-[#C1B398]"
                 />
                 <figcaption className="p-4">
                   <h3 className="font-display text-sm font-bold text-[#605951]">
-                    Server and Power Distribution
+                    Server Racks and Power Feeds
                   </h3>
                   <p className="mt-1 text-xs text-[#605951]">
-                    Dense compute aisles draw nonstop electrical loads of 10 MW or more (Carl
-                    Lender, Wikimedia Commons, CC BY 2.0).
+                    Packed server halls pull 10 MW or more nonstop (Carl Lender, Wikimedia Commons,
+                    CC BY 2.0).
                   </p>
                 </figcaption>
               </figure>
@@ -309,17 +296,17 @@ export default function HiddenCostsSection({
               <figure className="overflow-hidden rounded-lg border border-[#C1B398] bg-[#FBEEC2]">
                 <img
                   src="./src/assets/real/datacenter_roof.jpg"
-                  alt="Actual aerial photo of data center rooftop cooling and generators"
+                  alt="Aerial photo of data center rooftop cooling and generators"
                   referrerPolicy="no-referrer"
                   className="h-56 w-full object-cover border-b border-[#C1B398]"
                 />
                 <figcaption className="p-4">
                   <h3 className="font-display text-sm font-bold text-[#605951]">
-                    Rooftop Chiller and Generator Rows
+                    Rooftop Fans and Generators
                   </h3>
                   <p className="mt-1 text-xs text-[#605951]">
-                    Continuous rooftop fan banks and standby generator rows generate 24/7 ambient
-                    hum (Rsparks3, Wikimedia Commons, CC0).
+                    Rows of rooftop chillers run day and night and create constant noise (Rsparks3,
+                    Wikimedia Commons, CC0).
                   </p>
                 </figcaption>
               </figure>
@@ -327,17 +314,17 @@ export default function HiddenCostsSection({
               <figure className="overflow-hidden rounded-lg border border-[#C1B398] bg-[#FBEEC2]">
                 <img
                   src="./src/assets/real/industrial_standby_generator.jpg"
-                  alt="Actual standby diesel generator unit being installed"
+                  alt="Standby diesel generator unit being installed"
                   referrerPolicy="no-referrer"
                   className="h-56 w-full object-cover border-b border-[#C1B398]"
                 />
                 <figcaption className="p-4">
                   <h3 className="font-display text-sm font-bold text-[#605951]">
-                    Industrial Standby Diesel Units
+                    Diesel Backup Engines
                   </h3>
                   <p className="mt-1 text-xs text-[#605951]">
-                    Backup generators raise neighborhood particulate emissions concerns during
-                    testing and outages (PEO ACWA, Wikimedia Commons, CC BY 2.0).
+                    Neighbors worry about exhaust when sites test backup units (PEO ACWA, Wikimedia
+                    Commons, CC BY 2.0).
                   </p>
                 </figcaption>
               </figure>
@@ -345,17 +332,17 @@ export default function HiddenCostsSection({
               <figure className="overflow-hidden rounded-lg border border-[#C1B398] bg-[#FBEEC2]">
                 <img
                   src="./src/assets/real/datacenter_cooling.jpg"
-                  alt="Actual data center rooftop cooling towers"
+                  alt="Data center rooftop cooling towers"
                   referrerPolicy="no-referrer"
                   className="h-56 w-full object-cover border-b border-[#C1B398]"
                 />
                 <figcaption className="p-4">
                   <h3 className="font-display text-sm font-bold text-[#605951]">
-                    Evaporative Cooling Arrays
+                    Rooftop Cooling Towers
                   </h3>
                   <p className="mt-1 text-xs text-[#605951]">
-                    Cooling requirements drove San Jose&rsquo;s adopted Dec 8 ban on using potable
-                    drinking water (Rsparks3, Wikimedia Commons, CC0).
+                    Heavy water use for cooling led San Jose to ban drinking water cooling on Dec 8
+                    (Rsparks3, Wikimedia Commons, CC0).
                   </p>
                 </figcaption>
               </figure>

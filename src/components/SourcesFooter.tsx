@@ -22,20 +22,17 @@ export default function SourcesFooter({
           <>
             <div className="max-w-3xl">
               <p className="text-xs font-bold tracking-wider text-[#605951]">
-                <span className="border-b-2 border-[#61A6AB] pb-0.5">
-                  06. Sources and Citations
-                </span>
+                <span className="border-b-2 border-[#61A6AB] pb-0.5">06. Sources</span>
                 <span aria-hidden="true" className="mx-2">·</span>
-                <span>Public Record and News</span>
+                <span>City Records and Local News</span>
               </p>
               <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#605951] sm:text-4xl lg:text-5xl">
-                SOURCES AND FURTHER READING
+                Sources
               </h1>
               <p className="mt-3 text-sm leading-relaxed text-[#605951]">
-                All factual claims in this AP Government project come from news reporting, official
-                City of San Jose and California Energy Commission records, and local campus
-                reporting. Documentary photos are from Wikimedia Commons under open Creative Commons
-                or CC0 licenses.
+                Every fact on this site comes from City of San Jose records, the California Energy
+                Commission, and local news reporting. All photos come from Wikimedia Commons under
+                open licenses.
               </p>
             </div>
 
@@ -85,11 +82,10 @@ export default function SourcesFooter({
             <FileText className="mt-0.5 h-5 w-5 shrink-0 text-[#605951]" aria-hidden="true" />
             <div>
               <p className="font-display text-sm font-bold text-[#605951]">
-                POWERING AI, AT WHAT COST?
+                Powering AI, At What Cost?
               </p>
               <p className="mt-1 text-xs text-[#605951]">
-                AP Government Civic Engagement Project · San Jose Data Centers and City Council
-                Standards · Updated Dec 2026
+                AP Government Project · San Jose Data Centers · Updated Dec 2026
               </p>
             </div>
           </div>

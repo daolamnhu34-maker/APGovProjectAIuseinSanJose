@@ -43,12 +43,12 @@ export default function SanJoseMap() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h3 className="font-display text-2xl font-bold text-[#605951] sm:text-3xl">
-            Documented San Jose Data Center Sites and Grid Hubs
-          </h3>
+          <h2 className="font-display text-2xl font-bold text-[#605951] sm:text-3xl">
+            San Jose Data Center Sites and Power Hubs
+          </h2>
           <p className="mt-1 max-w-2xl text-sm text-[#605951]">
-            Select any documented project or substation hub below, ordered geographically from North
-            San Jose and Alviso to South San Jose, to read its status, reported size, and source.
+            Pick any site below, listed from North San Jose to South San Jose, to see its size,
+            status, and source.
           </p>
         </div>
 
@@ -86,21 +86,21 @@ export default function SanJoseMap() {
 
       {/* Simple Color Key */}
       <div className="flex flex-wrap items-center gap-5 rounded-md border border-[#C1B398] bg-[#DEEBE5] px-4 py-2.5 text-xs font-medium text-[#605951]">
-        <span className="font-mono text-[11px] font-bold">STATUS KEY:</span>
+        <span className="font-mono text-[11px] font-bold">Key:</span>
         <span className="inline-flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full bg-[#605951]" aria-hidden="true" />
-          Pipeline under Dec 8 Rules
+          In Line under New Rules
         </span>
         <span className="inline-flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full bg-[#61A6AB]" aria-hidden="true" />
-          Under Construction
+          Being Built
         </span>
         <span className="inline-flex items-center gap-2">
           <span
             className="h-2.5 w-2.5 rounded-full border border-[#605951] bg-[#ACCEC0]"
             aria-hidden="true"
           />
-          Grid Substation Hub
+          Power Hub
         </span>
       </div>
 
@@ -108,7 +108,7 @@ export default function SanJoseMap() {
         {/* Corridor Site List */}
         <div className="lg:col-span-5 space-y-3">
           <p className="font-mono text-xs font-bold text-[#605951]">
-            NORTH TO SOUTH CORRIDOR LIST (CLICK A SITE)
+            North to South (Click a Site)
           </p>
 
           <div className="space-y-3">
@@ -141,13 +141,13 @@ export default function SanJoseMap() {
                     </span>
                   </div>
 
-                  <h4
+                  <h3
                     className={`mt-2 font-display text-base font-bold ${
                       isSelected ? 'text-[#FBEEC2]' : 'text-[#605951]'
                     }`}
                   >
                     {project.name}
-                  </h4>
+                  </h3>
                   <p className="mt-1 font-mono text-xs font-semibold tabular-nums">
                     {project.capacityLabel}
                   </p>
@@ -175,9 +175,9 @@ export default function SanJoseMap() {
           </div>
 
           <div>
-            <h4 className="font-display text-2xl font-bold text-[#605951]">
+            <h3 className="font-display text-2xl font-bold text-[#605951]">
               {selectedProject.name}
-            </h4>
+            </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#605951]">
               {selectedProject.summary}
             </p>
@@ -187,21 +187,21 @@ export default function SanJoseMap() {
             <div className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#605951]" aria-hidden="true" />
               <div>
-                <span className="text-xs font-bold">LOCATION: </span>
+                <span className="text-xs font-bold">Address: </span>
                 <span>{selectedProject.address}</span>
               </div>
             </div>
             <div className="flex items-start gap-2.5">
               <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-[#605951]" aria-hidden="true" />
               <div>
-                <span className="text-xs font-bold">OPERATOR: </span>
+                <span className="text-xs font-bold">Company: </span>
                 <span>{selectedProject.operator}</span>
               </div>
             </div>
             <div className="flex items-start gap-2.5">
               <Zap className="mt-0.5 h-4 w-4 shrink-0 text-[#605951]" aria-hidden="true" />
               <div>
-                <span className="text-xs font-bold">REPORTED SCALE: </span>
+                <span className="text-xs font-bold">Size: </span>
                 <span className="font-mono font-bold tabular-nums">
                   {selectedProject.capacityLabel}
                 </span>
@@ -210,16 +210,14 @@ export default function SanJoseMap() {
           </div>
 
           <div className="space-y-2">
-            <h5 className="font-mono text-xs font-bold text-[#605951]">WHY THIS SITE MATTERS</h5>
+            <h4 className="font-mono text-xs font-bold text-[#605951]">Why It Matters</h4>
             <p className="text-sm leading-relaxed text-[#605951]">
               {selectedProject.contextDetail}
             </p>
           </div>
 
           <div className="border-t border-[#C1B398] pt-4 flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs text-[#605951]">
-              Documented from public filings and local reporting.
-            </span>
+            <span className="text-xs text-[#605951]">From public filings and local news.</span>
             <a
               href={selectedProject.sourceUrl}
               target="_blank"
