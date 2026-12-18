@@ -6,20 +6,36 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+:root {
+  --taupe: #C1B398;
+  --ink: #605951;
+  --cream: #FBEEC2;
+  --teal: #61A6AB;
+  --seafoam: #ACCEC0;
+  --mint-tint: #DEEBE5;
+}
+
 @layer base {
   html {
-    background-color: #080a0f;
-    color: #f1f5f9;
+    background-color: #DEEBE5;
+    color: #605951;
     font-family: var(--font-sans);
-    scroll-padding-top: 4.5rem;
+    scroll-padding-top: 4.75rem;
   }
 
   h1,
   h2,
   h3,
-  h4 {
+  h4,
+  h5 {
     font-family: var(--font-display);
+    color: #605951;
     text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid #61A6AB;
+    outline-offset: 2px;
   }
 
   .tabular-nums {
@@ -27,61 +43,26 @@
   }
 }
 
-.bg-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.65rem 1rem;
+  background-color: #605951;
+  color: #FBEEC2;
+  border: 2px solid #61A6AB;
+  border-radius: 0.375rem;
+  font-weight: 700;
+  text-decoration: none;
 }
 
-/* Simple, clean CSS transitions suited for a student web project */
-@keyframes page-fade-slide {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-page-enter {
-  animation: page-fade-slide 0.22s ease-out both;
-}
-
-.animate-stagger-1,
-.animate-stagger-2,
-.animate-stagger-3,
-.animate-stagger-4 {
-  animation: page-fade-slide 0.25s ease-out both;
-}
-
-.animate-grid-flow {
-  stroke-dasharray: 8 12;
-}
-
-.text-energy-gradient {
-  color: #facc15;
-}
-
-.card-hover-sheen {
-  transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.decision-watch-glow {
-  box-shadow: 0 4px 16px -8px rgba(0, 0, 0, 0.5);
+.skip-link:focus {
+  left: 1rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .animate-page-enter,
-  .animate-stagger-1,
-  .animate-stagger-2,
-  .animate-stagger-3,
-  .animate-stagger-4 {
-    animation: none;
   }
 }

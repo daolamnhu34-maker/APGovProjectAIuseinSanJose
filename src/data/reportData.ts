@@ -54,11 +54,10 @@ export const PAGES: PageMeta[] = [
     id: 'community',
     label: 'Community',
     chapterNumber: '03',
-    subtitle: 'Community Perspectives and Poll',
+    subtitle: 'Community Perspectives and My Personal Opinion',
     subSections: [
       {id: 'perspectives', label: 'Residents, Officials and Business'},
       {id: 'student-take', label: 'My Personal Opinion'},
-      {id: 'opinions', label: 'Informal Poll and Visitor Views'},
     ],
   },
   {

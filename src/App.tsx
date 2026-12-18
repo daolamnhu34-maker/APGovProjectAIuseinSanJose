@@ -4,6 +4,7 @@
  */
 
 import {useEffect, useState} from 'react';
+import {PAGES, type PageId} from './data/reportData';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import CrossroadsSection from './components/CrossroadsSection';
@@ -11,108 +12,123 @@ import HiddenCostsSection from './components/HiddenCostsSection';
 import CommunitySection from './components/CommunitySection';
 import GovernmentPolicySection from './components/GovernmentPolicySection';
 import CivicEngagementSection from './components/CivicEngagementSection';
-import SourcesFooter from './components/SourcesFooter';
 import PagePager from './components/PagePager';
-import {PAGES, type PageId} from './data/reportData';
+import SourcesFooter from './components/SourcesFooter';
 
-const DEFAULT_SUB_TABS: Partial<Record<PageId, string>> = {
-  crossroads: 'brief',
-  'hidden-costs': 'energy-dashboard',
-  community: 'perspectives',
-  policy: 'standards',
-  'take-action': 'outreach',
-};
+const VALID_PAGES = new Set<PageId>(PAGES.map((p) => p.id));
 
-function parseHash(): {page: PageId; subTab: string} {
-  const raw = window.location.hash.replace(/^#/, '');
+function parseHash(): {page: PageId; subTab?: string} {
+  const raw = window.location.hash.replace(/^#/, '').trim();
+  if (!raw) return {page: 'home'};
   const [pagePart, subPart] = raw.split('/');
-  const page = PAGES.some((p) => p.id === pagePart) ? (pagePart as PageId) : 'home';
-  const meta = PAGES.find((p) => p.id === page);
-  const validSub =
-    subPart && meta?.subSections?.some((s) => s.id === subPart)
-      ? subPart
-      : DEFAULT_SUB_TABS[page] ?? '';
-  return {page, subTab: validSub};
+  if (VALID_PAGES.has(pagePart as PageId)) {
+    return {page: pagePart as PageId, subTab: subPart || undefined};
+  }
+  return {page: 'home'};
 }
 
 export default function App() {
-  const [route, setRoute] = useState<{page: PageId; subTab: string}>(() =>
-    typeof window !== 'undefined' ? parseHash() : {page: 'home', subTab: ''},
-  );
+  const [activePage, setActivePage] = useState<PageId>('home');
+  const [crossroadsTab, setCrossroadsTab] = useState<string>('brief');
+  const [hiddenCostsTab, setHiddenCostsTab] = useState<string>('energy-dashboard');
+  const [communityTab, setCommunityTab] = useState<string>('perspectives');
+  const [policyTab, setPolicyTab] = useState<string>('standards');
+  const [takeActionTab, setTakeActionTab] = useState<string>('outreach');
+
+  const applySubTab = (page: PageId, subTab?: string) => {
+    if (!subTab) return;
+    if (page === 'crossroads') setCrossroadsTab(subTab);
+    if (page === 'hidden-costs') setHiddenCostsTab(subTab);
+    if (page === 'community') setCommunityTab(subTab);
+    if (page === 'policy') setPolicyTab(subTab);
+    if (page === 'take-action') setTakeActionTab(subTab);
+  };
 
   useEffect(() => {
-    const handleHashChange = () => {
-      setRoute(parseHash());
-      window.scrollTo({top: 0, behavior: 'auto'});
+    const syncFromHash = () => {
+      const parsed = parseHash();
+      setActivePage(parsed.page);
+      applySubTab(parsed.page, parsed.subTab);
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
   }, []);
 
-  const navigateTo = (page: PageId, subTab?: string) => {
-    const resolvedSub = subTab ?? DEFAULT_SUB_TABS[page] ?? '';
-    setRoute({page, subTab: resolvedSub});
-
-    const nextHash = resolvedSub ? `#${page}/${resolvedSub}` : `#${page}`;
+  const handleNavigate = (page: PageId, subTab?: string) => {
+    setActivePage(page);
+    applySubTab(page, subTab);
+    const nextHash = subTab ? `#${page}/${subTab}` : `#${page}`;
     if (window.location.hash !== nextHash) {
       window.history.pushState(null, '', nextHash);
     }
     window.scrollTo({top: 0, behavior: 'smooth'});
   };
 
+  const handleSubTabChange = (page: PageId, nextTab: string) => {
+    applySubTab(page, nextTab);
+    const nextHash = `#${page}/${nextTab}`;
+    if (window.location.hash !== nextHash) {
+      window.history.replaceState(null, '', nextHash);
+    }
+  };
+
   return (
-    <div className="flex min-h-screen flex-col bg-[#080A0F] text-slate-100">
-      <Navbar activePage={route.page} activeSubTab={route.subTab} onNavigate={navigateTo} />
+    <div className="flex min-h-screen flex-col bg-[#DEEBE5] text-[#605951]">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
 
-      <main className="flex-1">
-        {route.page === 'home' && <HeroSection onNavigate={navigateTo} />}
+      <Navbar activePage={activePage} onNavigate={handleNavigate} />
 
-        {route.page === 'crossroads' && (
+      <main id="main-content" className="flex-1">
+        {activePage === 'home' && <HeroSection onNavigate={handleNavigate} />}
+
+        {activePage === 'crossroads' && (
           <CrossroadsSection
-            activeTab={route.subTab || 'brief'}
-            onTabChange={(tab) => navigateTo('crossroads', tab)}
+            activeTab={crossroadsTab}
+            onTabChange={(tab) => handleSubTabChange('crossroads', tab)}
+            onNavigate={handleNavigate}
           />
         )}
 
-        {route.page === 'hidden-costs' && (
+        {activePage === 'hidden-costs' && (
           <HiddenCostsSection
-            activeTab={route.subTab || 'energy-dashboard'}
-            onTabChange={(tab) => navigateTo('hidden-costs', tab)}
+            activeTab={hiddenCostsTab}
+            onTabChange={(tab) => handleSubTabChange('hidden-costs', tab)}
           />
         )}
 
-        {route.page === 'community' && (
+        {activePage === 'community' && (
           <CommunitySection
-            activeTab={route.subTab || 'perspectives'}
-            onTabChange={(tab) => navigateTo('community', tab)}
+            activeTab={communityTab}
+            onTabChange={(tab) => handleSubTabChange('community', tab)}
           />
         )}
 
-        {route.page === 'policy' && (
+        {activePage === 'policy' && (
           <GovernmentPolicySection
-            activeTab={route.subTab || 'standards'}
-            onTabChange={(tab) => navigateTo('policy', tab)}
+            activeTab={policyTab}
+            onTabChange={(tab) => handleSubTabChange('policy', tab)}
           />
         )}
 
-        {route.page === 'take-action' && (
+        {activePage === 'take-action' && (
           <CivicEngagementSection
-            activeTab={route.subTab || 'outreach'}
-            onTabChange={(tab) => navigateTo('take-action', tab)}
+            activeTab={takeActionTab}
+            onTabChange={(tab) => handleSubTabChange('take-action', tab)}
           />
         )}
 
-        {route.page === 'sources' && (
-          <SourcesFooter showFullSources={true} onNavigate={navigateTo} />
-        )}
-
-        {route.page !== 'sources' && (
-          <PagePager activePage={route.page} onNavigate={navigateTo} />
+        {activePage === 'sources' && (
+          <SourcesFooter showFullSources={true} onNavigate={handleNavigate} />
         )}
       </main>
 
-      {route.page !== 'sources' && (
-        <SourcesFooter showFullSources={false} onNavigate={navigateTo} />
+      <PagePager activePage={activePage} onNavigate={(page) => handleNavigate(page)} />
+
+      {activePage !== 'sources' && (
+        <SourcesFooter showFullSources={false} onNavigate={handleNavigate} />
       )}
     </div>
   );

@@ -115,16 +115,21 @@ export default function CivicEngagementSection({
   };
 
   return (
-    <section id="make-voice-count" className="animate-page-enter bg-[#080A0F] py-12 sm:py-16">
+    <section
+      id="make-voice-count"
+      className="animate-page-enter bg-[#FBEEC2] py-12 sm:py-16"
+    >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-6 border-b border-slate-800/80 pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-6 border-b-2 border-[#C1B398] pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium tracking-wider text-[#FF6B1A]">
-              05. Civic Engagement{' '}
-              <span aria-hidden="true" className="mx-2 text-slate-600">/</span>{' '}
-              <span className="text-[#38BDF8]">Oversight After Dec 8 and Advocacy</span>
+            <p className="text-xs font-bold tracking-wider text-[#605951]">
+              <span className="border-b-2 border-[#61A6AB] pb-0.5">
+                05. Civic Engagement
+              </span>
+              <span aria-hidden="true" className="mx-2">·</span>
+              <span>Oversight After Dec 8 and Advocacy</span>
             </p>
-            <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#605951] sm:text-4xl lg:text-5xl">
               THE FUTURE OF SAN JOSE IS A PUBLIC DECISION.
             </h1>
           </div>
@@ -132,7 +137,7 @@ export default function CivicEngagementSection({
           <div
             role="tablist"
             aria-label="Take Action section views"
-            className="flex flex-wrap gap-1.5 rounded-lg border border-slate-800 bg-[#0D111A] p-1"
+            className="flex flex-wrap gap-1.5 rounded-lg border border-[#C1B398] bg-[#DEEBE5] p-1.5"
           >
             {TABS.map((tab) => {
               const selected = activeTab === tab.id;
@@ -143,10 +148,10 @@ export default function CivicEngagementSection({
                   role="tab"
                   aria-selected={selected}
                   onClick={() => onTabChange(tab.id)}
-                  className={`rounded-md px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15] ${
+                  className={`rounded-md px-3.5 py-2 text-xs font-bold whitespace-nowrap shrink-0 transition-colors ${
                     selected
-                      ? 'bg-[#FF6B1A] text-[#080A0F]'
-                      : 'text-slate-300 hover:bg-[#131823] hover:text-white'
+                      ? 'border border-[#61A6AB] bg-[#605951] text-[#FBEEC2] shadow-[inset_0_-3px_0_#61A6AB]'
+                      : 'text-[#605951] hover:bg-[#ACCEC0]'
                   }`}
                 >
                   {tab.label}
@@ -160,28 +165,30 @@ export default function CivicEngagementSection({
         {activeTab === 'outreach' && (
           <div key="outreach" className="animate-page-enter mt-10 space-y-10">
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-              <div className="card-hover-sheen animate-stagger-1 flex flex-col justify-between rounded-lg border border-[#FF6B1A]/60 bg-[#131823] p-6">
+              <div className="flex flex-col justify-between rounded-lg border-2 border-[#61A6AB] bg-[#DEEBE5] p-6">
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-semibold text-[#FACC15]">ACTION 01</span>
-                    <Landmark className="h-5 w-5 text-[#FF6B1A]" aria-hidden="true" />
+                    <span className="font-mono text-xs font-bold text-[#605951] border-b-2 border-[#61A6AB] pb-0.5">
+                      ACTION 01
+                    </span>
+                    <Landmark className="h-5 w-5 text-[#605951]" aria-hidden="true" />
                   </div>
-                  <h2 className="mt-4 font-display text-xl font-bold text-white">
+                  <h2 className="mt-4 font-display text-xl font-bold text-[#605951]">
                     CONTACT YOUR REPRESENTATIVES
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                  <p className="mt-2 text-sm leading-relaxed text-[#605951]">
                     Send a letter directly to your California U.S. Senators, State Senator, or San
                     Jose City Councilmember about grid enforcement, utility bills, and project
                     approvals.
                   </p>
                 </div>
 
-                <div className="mt-6 space-y-2.5 border-t border-slate-800 pt-5">
+                <div className="mt-6 space-y-2.5 border-t border-[#C1B398] pt-5">
                   <a
                     href="https://www.senate.gov/states/CA/senators.htm"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-md bg-[#FF6B1A] px-4 py-2.5 text-xs font-bold text-[#080A0F] transition-colors hover:bg-[#FACC15]"
+                    className="flex items-center justify-between rounded-md border border-[#61A6AB] bg-[#605951] px-4 py-2.5 text-xs font-bold text-[#FBEEC2] transition-opacity hover:opacity-90"
                   >
                     <span>Senator Site: Send a Letter (CA)</span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -190,7 +197,7 @@ export default function CivicEngagementSection({
                     href="https://findyourrep.legislature.ca.gov/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-md border border-slate-700 bg-[#0D111A] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-[#FACC15] hover:text-[#FACC15]"
+                    className="flex items-center justify-between rounded-md border border-[#C1B398] bg-[#FBEEC2] px-4 py-2.5 text-xs font-bold text-[#605951] transition-colors hover:border-[#61A6AB] hover:bg-[#ACCEC0]"
                   >
                     <span>Click here to find yours! (CA Lookup)</span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -198,28 +205,30 @@ export default function CivicEngagementSection({
                 </div>
               </div>
 
-              <div className="card-hover-sheen animate-stagger-2 flex flex-col justify-between rounded-lg border border-slate-800 bg-[#131823] p-6">
+              <div className="flex flex-col justify-between rounded-lg border border-[#C1B398] bg-[#DEEBE5] p-6">
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-semibold text-[#38BDF8]">ACTION 02</span>
-                    <Megaphone className="h-5 w-5 text-[#38BDF8]" aria-hidden="true" />
+                    <span className="font-mono text-xs font-bold text-[#605951] border-b-2 border-[#61A6AB] pb-0.5">
+                      ACTION 02
+                    </span>
+                    <Megaphone className="h-5 w-5 text-[#605951]" aria-hidden="true" />
                   </div>
-                  <h2 className="mt-4 font-display text-xl font-bold text-white">
+                  <h2 className="mt-4 font-display text-xl font-bold text-[#605951]">
                     TRACK ENERGY AND AGENCY FILINGS
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                  <p className="mt-2 text-sm leading-relaxed text-[#605951]">
                     Follow how San José Clean Energy and state agencies like the California Energy
                     Commission oversee 100% renewable sourcing, grid upgrades, and large project
                     licensing.
                   </p>
                 </div>
 
-                <div className="mt-6 space-y-2.5 border-t border-slate-800 pt-5">
+                <div className="mt-6 space-y-2.5 border-t border-[#C1B398] pt-5">
                   <a
                     href="https://sanjosecleanenergy.org/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-md border border-[#38BDF8]/50 bg-[#0D111A] px-4 py-2.5 text-xs font-semibold text-[#38BDF8] transition-colors hover:bg-[#38BDF8] hover:text-[#080A0F]"
+                    className="flex items-center justify-between rounded-md border-2 border-[#61A6AB] bg-[#FBEEC2] px-4 py-2.5 text-xs font-bold text-[#605951] transition-colors hover:bg-[#ACCEC0]"
                   >
                     <span>San José Clean Energy (Official)</span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -228,7 +237,7 @@ export default function CivicEngagementSection({
                     href="https://www.energy.ca.gov/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-md border border-slate-800 bg-[#080A0F] px-4 py-2.5 text-xs font-medium text-slate-300 transition-colors hover:border-slate-700 hover:text-white"
+                    className="flex items-center justify-between rounded-md border border-[#C1B398] bg-[#FBEEC2] px-4 py-2.5 text-xs font-bold text-[#605951] transition-colors hover:border-[#61A6AB] hover:bg-[#ACCEC0]"
                   >
                     <span>California Energy Commission (CEC)</span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -236,28 +245,30 @@ export default function CivicEngagementSection({
                 </div>
               </div>
 
-              <div className="card-hover-sheen animate-stagger-3 flex flex-col justify-between rounded-lg border border-slate-800 bg-[#131823] p-6">
+              <div className="flex flex-col justify-between rounded-lg border border-[#C1B398] bg-[#DEEBE5] p-6">
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-semibold text-[#FACC15]">ACTION 03</span>
-                    <CalendarDays className="h-5 w-5 text-[#FF6B1A]" aria-hidden="true" />
+                    <span className="font-mono text-xs font-bold text-[#605951] border-b-2 border-[#61A6AB] pb-0.5">
+                      ACTION 03
+                    </span>
+                    <CalendarDays className="h-5 w-5 text-[#605951]" aria-hidden="true" />
                   </div>
-                  <h2 className="mt-4 font-display text-xl font-bold text-white">
+                  <h2 className="mt-4 font-display text-xl font-bold text-[#605951]">
                     ATTEND PUBLIC HEARINGS AND TOWN HALLS
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                  <p className="mt-2 text-sm leading-relaxed text-[#605951]">
                     Now that roughly 12 queued projects are advancing project by project, residents
                     within 1,500 feet can monitor planning hearings and speak at City Hall (200 E.
                     Santa Clara St.).
                   </p>
                 </div>
 
-                <div className="mt-6 space-y-2.5 border-t border-slate-800 pt-5">
+                <div className="mt-6 space-y-2.5 border-t border-[#C1B398] pt-5">
                   <a
                     href="https://www.sanjoseca.gov/your-government/departments-offices/office-of-the-city-clerk/city-council-agendas"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-md border border-slate-700 bg-[#0D111A] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-[#FF6B1A] hover:text-[#FACC15]"
+                    className="flex items-center justify-between rounded-md border-2 border-[#61A6AB] bg-[#FBEEC2] px-4 py-2.5 text-xs font-bold text-[#605951] transition-colors hover:bg-[#ACCEC0]"
                   >
                     <span>City Council Agendas and Hearings</span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -266,7 +277,7 @@ export default function CivicEngagementSection({
                     href="https://www.sanjoseca.gov/your-government/departments-offices/planning-building-code-enforcement/planning-division/data-center-and-other-large-energy-use-projects"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-md border border-slate-800 bg-[#080A0F] px-4 py-2.5 text-xs font-medium text-slate-300 transition-colors hover:border-slate-700 hover:text-white"
+                    className="flex items-center justify-between rounded-md border border-[#C1B398] bg-[#FBEEC2] px-4 py-2.5 text-xs font-bold text-[#605951] transition-colors hover:border-[#61A6AB] hover:bg-[#ACCEC0]"
                   >
                     <span>Adopted Standards (City Planning)</span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -276,32 +287,32 @@ export default function CivicEngagementSection({
             </div>
 
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-7 rounded-lg border border-slate-800 bg-[#0D111A] p-6">
-                <h2 className="font-display text-lg font-bold text-white">
+              <div className="lg:col-span-7 rounded-xl border border-[#C1B398] bg-[#DEEBE5] p-6 sm:p-7">
+                <h2 className="font-display text-xl font-bold text-[#605951]">
                   Official Representative and Council Directory
                 </h2>
-                <ul className="mt-4 divide-y divide-slate-800">
+                <ul className="mt-4 divide-y divide-[#C1B398]">
                   {REPRESENTATIVE_LINKS.map((item) => (
                     <li key={item.url} className="py-3.5 first:pt-0 last:pb-0">
                       <a
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex items-start justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15] rounded-sm"
+                        className="group flex items-start justify-between gap-3 rounded-sm"
                       >
                         <div>
-                          <span className="font-mono text-[11px] font-medium text-[#38BDF8]">
+                          <span className="font-mono text-[11px] font-bold text-[#605951] border-b-2 border-[#61A6AB] pb-0.5">
                             {item.badge}
                           </span>
-                          <p className="mt-0.5 text-sm font-semibold text-white group-hover:text-[#FACC15] transition-colors">
+                          <p className="mt-1.5 text-sm font-bold text-[#605951] group-hover:underline decoration-[#61A6AB] decoration-2 underline-offset-2">
                             {item.label}
                           </p>
-                          <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                          <p className="mt-1 text-xs leading-relaxed text-[#605951]">
                             {item.description}
                           </p>
                         </div>
                         <ExternalLink
-                          className="mt-1 h-4 w-4 shrink-0 text-slate-500 group-hover:text-[#FF6B1A]"
+                          className="mt-1 h-4 w-4 shrink-0 text-[#605951]"
                           aria-hidden="true"
                         />
                       </a>
@@ -310,47 +321,47 @@ export default function CivicEngagementSection({
                 </ul>
               </div>
 
-              <div className="lg:col-span-5 overflow-hidden rounded-lg border border-slate-800 bg-[#0D111A] flex flex-col justify-between">
+              <div className="lg:col-span-5 overflow-hidden rounded-xl border border-[#C1B398] bg-[#DEEBE5] flex flex-col justify-between">
                 {!cityHallErr ? (
                   <img
                     src="./src/assets/real/sj_city_hall.jpg"
                     alt="Actual exterior photograph of San Jose City Hall rotunda"
                     referrerPolicy="no-referrer"
                     onError={() => setCityHallErr(true)}
-                    className="h-56 w-full object-cover"
+                    className="h-56 w-full object-cover border-b border-[#C1B398]"
                   />
                 ) : (
-                  <div className="flex h-56 w-full items-center justify-center bg-[#131823] text-xs text-slate-400">
+                  <div className="flex h-56 w-full items-center justify-center border-b border-[#C1B398] bg-[#ACCEC0] text-xs font-semibold text-[#605951]">
                     San Jose City Hall
                   </div>
                 )}
-                <div className="p-5">
-                  <p className="text-xs leading-relaxed text-slate-300">
-                    Public comments at San Jose City Hall allow residents to oversee permit
-                    reviews, grid upgrades, and enforcement of the December 8 standards directly
-                    (HarshLight, CC BY 2.0).
+                <div className="p-6">
+                  <p className="text-xs leading-relaxed text-[#605951]">
+                    Public comments at San Jose City Hall allow residents to oversee permit reviews,
+                    grid upgrades, and enforcement of the December 8 standards directly (HarshLight,
+                    CC BY 2.0).
                   </p>
                   <button
                     type="button"
                     onClick={() => onTabChange('letter')}
-                    className="mt-4 w-full rounded-md bg-[#FF6B1A] px-4 py-2.5 text-xs font-bold text-[#080A0F] hover:bg-[#FACC15] transition-colors"
+                    className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md border border-[#61A6AB] bg-[#605951] px-4 py-2.5 text-xs font-bold text-[#FBEEC2] hover:opacity-90 transition-opacity"
                   >
-                    Draft a Letter to Your Representative →
+                    <span>Draft a Letter to Your Representative →</span>
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* Closing Civic Call to Action */}
-            <div className="rounded-lg border border-[#FF6B1A]/50 bg-gradient-to-r from-[#131823] via-[#0D111A] to-[#131823] p-6 sm:p-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            {/* Closing Call to Action Banner */}
+            <div className="rounded-xl border border-[#C1B398] bg-[#ACCEC0] p-6 sm:p-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-2xl">
-                <p className="font-mono text-xs font-bold tracking-wider text-[#FACC15]">
+                <p className="font-mono text-xs font-bold tracking-wider text-[#605951] border-b-2 border-[#605951] pb-0.5 inline-block">
                   AGAINST OR FOR? TAKE ACTION NOW!
                 </p>
-                <h2 className="mt-2 font-display text-2xl font-bold text-white">
+                <h2 className="mt-2 font-display text-2xl font-bold text-[#605951]">
                   Don&rsquo;t Let Project Approvals Happen Without San Jose Residents
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                <p className="mt-2 text-sm leading-relaxed text-[#605951]">
                   Check which Council District you live in, track individual project permits under
                   the new 1,500 foot notice rule, and send a direct letter holding officials
                   accountable for clean energy, noise, water, and utility bill safeguards.
@@ -360,7 +371,7 @@ export default function CivicEngagementSection({
                 <button
                   type="button"
                   onClick={() => onTabChange('letter')}
-                  className="inline-flex items-center gap-2 rounded-md bg-[#FF6B1A] px-5 py-3 text-xs font-bold text-[#080A0F] hover:bg-[#FACC15] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-md border border-[#61A6AB] bg-[#605951] px-5 py-3 text-xs font-bold text-[#FBEEC2] hover:opacity-90 transition-opacity"
                 >
                   <span>Write Your Letter</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -369,7 +380,7 @@ export default function CivicEngagementSection({
                   href="https://www.sanjoseca.gov/your-government/appointees/city-clerk/council-district-locator"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md border border-[#38BDF8]/60 bg-[#080A0F] px-5 py-3 text-xs font-semibold text-[#38BDF8] hover:bg-[#38BDF8] hover:text-[#080A0F] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-md border-2 border-[#61A6AB] bg-[#FBEEC2] px-5 py-3 text-xs font-bold text-[#605951] hover:bg-[#DEEBE5] transition-colors"
                 >
                   <span>Find Your Council District</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -382,49 +393,56 @@ export default function CivicEngagementSection({
         {/* Subview 2: AGAINST OR FOR? TAKE ACTION NOW! Letter Builder */}
         {activeTab === 'letter' && (
           <div key="letter" className="animate-page-enter mt-10 max-w-3xl">
-            <div className="rounded-lg border border-[#FF6B1A]/45 bg-[#131823] p-6 sm:p-8">
-              <p className="font-mono text-xs font-semibold tracking-wider text-[#FACC15]">
+            <div className="rounded-xl border-2 border-[#61A6AB] bg-[#DEEBE5] p-6 sm:p-8">
+              <p className="font-mono text-xs font-bold tracking-wider text-[#605951] border-b-2 border-[#61A6AB] pb-0.5 inline-block">
                 AGAINST OR FOR? TAKE ACTION NOW!
               </p>
-              <h2 className="mt-2 font-display text-2xl font-bold text-white">
+              <h2 className="mt-2 font-display text-2xl font-bold text-[#605951]">
                 Draft a Letter to Your Senator or Councilmember
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+              <p className="mt-2 text-sm leading-relaxed text-[#605951]">
                 Select your stance below to generate a personalized letter, copy it to your
                 clipboard, and paste it directly into the official U.S. Senate or California
                 Legislature contact form.
               </p>
 
-              <div className="mt-6 flex flex-wrap gap-2">
+              <div
+                className="mt-6 flex flex-wrap gap-2"
+                role="group"
+                aria-label="Select letter stance"
+              >
                 <button
                   type="button"
+                  aria-pressed={letterStance === 'against'}
                   onClick={() => setLetterStance('against')}
-                  className={`rounded-md px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                  className={`rounded-md px-4 py-2 text-xs font-bold whitespace-nowrap shrink-0 transition-colors ${
                     letterStance === 'against'
-                      ? 'bg-[#FF6B1A] text-[#080A0F]'
-                      : 'border border-slate-700 bg-[#0D111A] text-slate-300 hover:border-slate-600'
+                      ? 'border-2 border-[#61A6AB] bg-[#605951] text-[#FBEEC2]'
+                      : 'border border-[#C1B398] bg-[#FBEEC2] text-[#605951] hover:border-[#61A6AB] hover:bg-[#ACCEC0]'
                   }`}
                 >
                   Demand Cumulative Studies
                 </button>
                 <button
                   type="button"
+                  aria-pressed={letterStance === 'balanced'}
                   onClick={() => setLetterStance('balanced')}
-                  className={`rounded-md px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                  className={`rounded-md px-4 py-2 text-xs font-bold whitespace-nowrap shrink-0 transition-colors ${
                     letterStance === 'balanced'
-                      ? 'bg-[#FACC15] text-[#080A0F]'
-                      : 'border border-slate-700 bg-[#0D111A] text-slate-300 hover:border-slate-600'
+                      ? 'border-2 border-[#61A6AB] bg-[#605951] text-[#FBEEC2]'
+                      : 'border border-[#C1B398] bg-[#FBEEC2] text-[#605951] hover:border-[#61A6AB] hover:bg-[#ACCEC0]'
                   }`}
                 >
                   Strict Enforcement Oversight
                 </button>
                 <button
                   type="button"
+                  aria-pressed={letterStance === 'for'}
                   onClick={() => setLetterStance('for')}
-                  className={`rounded-md px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                  className={`rounded-md px-4 py-2 text-xs font-bold whitespace-nowrap shrink-0 transition-colors ${
                     letterStance === 'for'
-                      ? 'bg-[#38BDF8] text-[#080A0F]'
-                      : 'border border-slate-700 bg-[#0D111A] text-slate-300 hover:border-slate-600'
+                      ? 'border-2 border-[#61A6AB] bg-[#605951] text-[#FBEEC2]'
+                      : 'border border-[#C1B398] bg-[#FBEEC2] text-[#605951] hover:border-[#61A6AB] hover:bg-[#ACCEC0]'
                   }`}
                 >
                   For Regulated Growth
@@ -433,7 +451,7 @@ export default function CivicEngagementSection({
 
               <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="letter-name" className="block text-xs font-medium text-slate-300">
+                  <label htmlFor="letter-name" className="block text-xs font-bold text-[#605951]">
                     Your Name
                   </label>
                   <input
@@ -442,13 +460,13 @@ export default function CivicEngagementSection({
                     value={senderName}
                     onChange={(e) => setSenderName(e.target.value)}
                     placeholder="Enter your name"
-                    className="mt-1.5 w-full rounded-md border border-slate-800 bg-[#080A0F] px-3.5 py-2 text-sm text-white placeholder:text-slate-600 focus:border-[#FF6B1A] focus:outline-none"
+                    className="mt-1.5 w-full rounded-md border border-[#C1B398] bg-[#FBEEC2] px-3.5 py-2 text-sm text-[#605951] placeholder:text-[#605951]/60 focus:border-[#61A6AB] focus:outline-none"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="letter-district"
-                    className="block text-xs font-medium text-slate-300"
+                    className="block text-xs font-bold text-[#605951]"
                   >
                     City, Neighborhood, or District
                   </label>
@@ -458,13 +476,13 @@ export default function CivicEngagementSection({
                     value={senderDistrict}
                     onChange={(e) => setSenderDistrict(e.target.value)}
                     placeholder="e.g., San Jose District 4"
-                    className="mt-1.5 w-full rounded-md border border-slate-800 bg-[#080A0F] px-3.5 py-2 text-sm text-white placeholder:text-slate-600 focus:border-[#FF6B1A] focus:outline-none"
+                    className="mt-1.5 w-full rounded-md border border-[#C1B398] bg-[#FBEEC2] px-3.5 py-2 text-sm text-[#605951] placeholder:text-[#605951]/60 focus:border-[#61A6AB] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="mt-5">
-                <label htmlFor="letter-preview" className="block text-xs font-medium text-slate-400">
+                <label htmlFor="letter-preview" className="block text-xs font-bold text-[#605951]">
                   Letter Preview
                 </label>
                 <textarea
@@ -472,7 +490,7 @@ export default function CivicEngagementSection({
                   readOnly
                   rows={9}
                   value={letterText}
-                  className="mt-1.5 w-full rounded-md border border-slate-800 bg-[#080A0F] p-4 font-sans text-xs leading-relaxed text-slate-200 focus:border-[#FF6B1A] focus:outline-none sm:text-sm"
+                  className="mt-1.5 w-full rounded-md border border-[#C1B398] bg-[#FBEEC2] p-4 font-sans text-xs leading-relaxed text-[#605951] focus:border-[#61A6AB] focus:outline-none sm:text-sm"
                 />
               </div>
 
@@ -480,7 +498,7 @@ export default function CivicEngagementSection({
                 <button
                   type="button"
                   onClick={handleCopyLetter}
-                  className="card-hover-sheen inline-flex items-center gap-2 rounded-md bg-[#FF6B1A] px-5 py-2.5 text-xs font-bold text-[#080A0F] transition-colors hover:bg-[#FACC15]"
+                  className="inline-flex items-center gap-2 rounded-md border border-[#61A6AB] bg-[#605951] px-5 py-2.5 text-xs font-bold text-[#FBEEC2] transition-opacity hover:opacity-90"
                 >
                   {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                   <span>{copied ? 'Letter Copied' : 'Copy Letter Text'}</span>
@@ -490,7 +508,7 @@ export default function CivicEngagementSection({
                   href="https://www.senate.gov/states/CA/senators.htm"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md border border-[#38BDF8]/60 bg-[#0D111A] px-5 py-2.5 text-xs font-semibold text-[#38BDF8] transition-colors hover:bg-[#38BDF8] hover:text-[#080A0F]"
+                  className="inline-flex items-center gap-2 rounded-md border-2 border-[#61A6AB] bg-[#FBEEC2] px-5 py-2.5 text-xs font-bold text-[#605951] transition-colors hover:bg-[#ACCEC0]"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   <span>Open CA Senator Contact Site</span>
